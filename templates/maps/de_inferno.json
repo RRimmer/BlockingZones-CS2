@@ -1,0 +1,1163 @@
+{
+  "Map": "de_inferno",
+  "WorkshopId": "",
+  "Items": [
+    /// ЗАКРЫВАЕТ МИД — тип A: мид закрывается вместе с плентом A, открыт, когда закрыт B
+    {
+      "Model": "models/de_overpass/construction/cement_bags/cement_bag_stack_64.vmdl",
+      "Pos": [
+        288.01,
+        591.64,
+        -0.65
+      ],
+      "Ang": [
+        -5.1,
+        92.35,
+        -1.62
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/barrel_kit_01/barrel_01_a.vmdl",
+      "Pos": [
+        48.53,
+        689.59,
+        76.06
+      ],
+      "Ang": [
+        -1.62,
+        77.7,
+        -3.72
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/crate_wooden_01/crate_wooden_01_d.vmdl",
+      "Pos": [
+        66.2,
+        635.51,
+        76.79
+      ],
+      "Ang": [
+        -1.44,
+        74.59,
+        -2.04
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_64x64x64.vmdl",
+      "Pos": [
+        147.62,
+        643.78,
+        78.34
+      ],
+      "Ang": [
+        -0.83,
+        101.16,
+        -0.37
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_01_37x37x74.vmdl",
+      "Pos": [
+        203.43,
+        718.39,
+        117.52
+      ],
+      "Ang": [
+        0,
+        -90,
+        90
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_inferno/hr_i/barrel_a/barrel_a_full.vmdl",
+      "Pos": [
+        145.52,
+        698.8,
+        79.09
+      ],
+      "Ang": [
+        2.22,
+        179.4,
+        -3.31
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/de_inferno/wood_crate_01/inferno_crate_wood_01.vmdl",
+      "Pos": [
+        68.09,
+        645.4,
+        120.03
+      ],
+      "Ang": [
+        -4,
+        0,
+        1
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_aztec/hr_aztec/aztec_scaffolding/aztec_scaffold_assembly_03.vmdl",
+      "Pos": [
+        238.86,
+        640.39,
+        130.9
+      ],
+      "Ang": [
+        0,
+        -135,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/nuke_cars/nuke_truck_01.vmdl",
+      "Pos": [
+        267.72,
+        494.05,
+        111.32
+      ],
+      "Ang": [
+        0,
+        139,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/crate_wooden_01/crate_wooden_01_a.vmdl",
+      "Pos": [
+        143.66,
+        657.31,
+        142.58
+      ],
+      "Ang": [
+        -0.67,
+        119.62,
+        -0.61
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_doors/dust_door_148x176_01.vmdl",
+      "Pos": [
+        97.3,
+        749.42,
+        77.79
+      ],
+      "Ang": [
+        -0.74,
+        4.43,
+        0.11
+      ],
+      "Alpha": 0,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_doors/dust_door_148x176_01.vmdl",
+      "Pos": [
+        74.96,
+        713.63,
+        221.49
+      ],
+      "Ang": [
+        0,
+        4.43,
+        -45
+      ],
+      "Alpha": 0,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+
+    /// Б ПЛЕНТ — QuotaType B
+    {
+      "Model": "models/generic/crate_wooden_01/crate_wooden_01_d.vmdl",
+      "Pos": [
+        157.41,
+        997.94,
+        82.4
+      ],
+      "Ang": [
+        3.82,
+        -140.91,
+        -1.24
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/crate_wooden_01/crate_wooden_01_a.vmdl",
+      "Pos": [
+        81.46,
+        1011.86,
+        84.19
+      ],
+      "Ang": [
+        4.15,
+        -73.78,
+        -4.84
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        122.28,
+        1075.27,
+        83.17
+      ],
+      "Ang": [
+        3.01,
+        -94.55,
+        -0.23
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_inferno/wood_crate_01/inferno_crate_wood_01.vmdl",
+      "Pos": [
+        175.71,
+        1025.11,
+        126.22
+      ],
+      "Ang": [
+        4.01,
+        -31.02,
+        0.13
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_inferno/hr_i/barrel_a/barrel_a_full.vmdl",
+      "Pos": [
+        125,
+        1051.5,
+        154.08
+      ],
+      "Ang": [
+        2.21,
+        -133.18,
+        -2.06
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_inferno/wood_crate_01/inferno_crate_wood_01.vmdl",
+      "Pos": [
+        97.34,
+        1107.83,
+        157.05
+      ],
+      "Ang": [
+        3.02,
+        -3.28,
+        -0.17
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_01_37x37x74.vmdl",
+      "Pos": [
+        77.67,
+        1078.16,
+        128.43
+      ],
+      "Ang": [
+        0,
+        -45,
+        90
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_doors/dust_door_148x176_01.vmdl",
+      "Pos": [
+        107.27,
+        957.53,
+        79.72
+      ],
+      "Ang": [
+        0,
+        180,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_inferno/hr_i/large_gate_a/inferno_large_gate.vmdl",
+      "Pos": [
+        1488.37,
+        2813.68,
+        124
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        1446.87,
+        2782,
+        318.18
+      ],
+      "Ang": [
+        0,
+        90,
+        45
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_overpass/vertical_barrier/vertical_barrier_full.vmdl",
+      "Pos": [
+        2139.17,
+        2253.04,
+        134.4
+      ],
+      "Ang": [
+        0,
+        -13,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/barrier_concrete_kit_01/barrier_concrete_01.vmdl",
+      "Pos": [
+        2188.25,
+        2334.38,
+        132.6
+      ],
+      "Ang": [
+        -0.26,
+        -31.91,
+        -0.91
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/barrier_concrete_kit_01/barrier_concrete_01.vmdl",
+      "Pos": [
+        2311.58,
+        2480.46,
+        129.84
+      ],
+      "Ang": [
+        -2.81,
+        -50.29,
+        0.16
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_overpass/vertical_barrier/vertical_barrier_full.vmdl",
+      "Pos": [
+        2240.22,
+        2415.73,
+        131.43
+      ],
+      "Ang": [
+        0,
+        -38,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_overpass/vertical_barrier/vertical_barrier_full.vmdl",
+      "Pos": [
+        2389.91,
+        2535.92,
+        126.85
+      ],
+      "Ang": [
+        0,
+        -80,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+
+    /// А ПЛЕНТ — QuotaType A
+    {
+      "Model": "models/props/de_inferno/hr_i/door_a/door_a.vmdl",
+      "Pos": [
+        2338.22,
+        1564.77,
+        240.74
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_limo_lowpoly.vmdl",
+      "Pos": [
+        1813.75,
+        1476.72,
+        160
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/de_overpass/construction/fence/construction_fence_1.vmdl",
+      "Pos": [
+        1755.73,
+        1581.61,
+        161.26
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/nuke_forklift/nuke_tire_stack.vmdl",
+      "Pos": [
+        1813,
+        1543.78,
+        203.08
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        1748,
+        1515.07,
+        240.14
+      ],
+      "Ang": [
+        90,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        1948.67,
+        1141.18,
+        163.24
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        1942.04,
+        1134.21,
+        321.39
+      ],
+      "Ang": [
+        0,
+        -90.4,
+        45
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_inferno/hr_i/door_a/door_a.vmdl",
+      "Pos": [
+        1289.07,
+        322.64,
+        208.96
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        1400.63,
+        72.12,
+        132
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        1418.27,
+        78.67,
+        276.15
+      ],
+      "Ang": [
+        0,
+        0,
+        -45
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        828.28,
+        26.18,
+        84.1
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        827.78,
+        30.37,
+        210.25
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        845.21,
+        25.15,
+        359.4
+      ],
+      "Ang": [
+        0,
+        0,
+        -45
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_inferno/hr_i/roll_up_door/roll_up_door_b_full.vmdl",
+      "Pos": [
+        -1507.23,
+        -28.26,
+        -64
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        -761.24,
+        324,
+        -10.46
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        -790.34,
+        316.35,
+        122.69
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        -774,
+        323.02,
+        255.84
+      ],
+      "Ang": [
+        0,
+        177.13,
+        45
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_inferno/hr_i/door_a/door_a.vmdl",
+      "Pos": [
+        -562.89,
+        409.27,
+        128.95
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_limo_lowpoly.vmdl",
+      "Pos": [
+        -766.52,
+        89.77,
+        -4.69
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/barrier_concrete_kit_01/barrier_concrete_01.vmdl",
+      "Pos": [
+        -766.45,
+        244.39,
+        -0.05
+      ],
+      "Ang": [
+        -0,
+        -89.47,
+        0.04
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/de_overpass/vertical_barrier/vertical_barrier_full.vmdl",
+      "Pos": [
+        -850.22,
+        247.05,
+        -0.01
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/de_overpass/vertical_barrier/vertical_barrier_full.vmdl",
+      "Pos": [
+        -676.51,
+        248.27,
+        0
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/nuke_forklift/nuke_tire_stack.vmdl",
+      "Pos": [
+        -693.94,
+        175.05,
+        -2.17
+      ],
+      "Ang": [
+        2.76,
+        -143.9,
+        2.01
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/nuke_forklift/nuke_tire_stack.vmdl",
+      "Pos": [
+        -841.33,
+        170.33,
+        -1.15
+      ],
+      "Ang": [
+        3.36,
+        -30.7,
+        -1.99
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_garbage_container/dust_garbage_container.vmdl",
+      "Pos": [
+        -830.34,
+        -41.8,
+        -1.53
+      ],
+      "Ang": [
+        2.43,
+        -29.89,
+        0.47
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_garbage_container/dust_trash_bag_pile.vmdl",
+      "Pos": [
+        -765.74,
+        159.33,
+        38.19
+      ],
+      "Ang": [
+        -5.22,
+        -81.9,
+        -4.82
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_taxi_body.vmdl",
+      "Pos": [
+        687.65,
+        -130.44,
+        83.52
+      ],
+      "Ang": [
+        -0.12,
+        -62.12,
+        0.84
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_taxi_wheels.vmdl",
+      "Pos": [
+        703.68,
+        -122.86,
+        82.44
+      ],
+      "Ang": [
+        -0.36,
+        121.58,
+        -0.05
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/nuke_concrete_barrier/nuke_concrete_block128.vmdl",
+      "Pos": [
+        791.44,
+        -1.02,
+        79.96
+      ],
+      "Ang": [
+        1.88,
+        -112.29,
+        0.95
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/coop_cementplant/coop_ammo_stash/coop_ammo_stash_full.vmdl",
+      "Pos": [
+        749.27,
+        -84.54,
+        126.86
+      ],
+      "Ang": [
+        6.38,
+        59.83,
+        -0.87
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_wood_pallet/dust_wood_pallet_stack_01.vmdl",
+      "Pos": [
+        1384.8,
+        29.87,
+        132
+      ],
+      "Ang": [
+        0,
+        -57.05,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/barrel_kit_01/barrel_01_a.vmdl",
+      "Pos": [
+        1367.13,
+        29.7,
+        156.23
+      ],
+      "Ang": [
+        0,
+        -49.01,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_inferno/hr_i/barrel_a/barrel_a_full.vmdl",
+      "Pos": [
+        1410.2,
+        25.54,
+        156.23
+      ],
+      "Ang": [
+        0,
+        -79.94,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_flour_sack/dust_flour_sack_stack_01.vmdl",
+      "Pos": [
+        1486.15,
+        68.27,
+        131.02
+      ],
+      "Ang": [
+        0,
+        -47.57,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/interior_shelving/interior_shelving_001_a.vmdl",
+      "Pos": [
+        1462.85,
+        -1.96,
+        132
+      ],
+      "Ang": [
+        0,
+        1.39,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/interior_shelving/interior_shelving_001_a.vmdl",
+      "Pos": [
+        1544.68,
+        38.64,
+        132
+      ],
+      "Ang": [
+        0,
+        54.65,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/interior_shelving/interior_shelving_001_a.vmdl",
+      "Pos": [
+        1565.23,
+        103.62,
+        132
+      ],
+      "Ang": [
+        0,
+        90.8,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_cart/dust_cart.vmdl",
+      "Pos": [
+        2073.4,
+        1048.89,
+        167.57
+      ],
+      "Ang": [
+        2.12,
+        -130.2,
+        -0.17
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/nuke_cars/nuke_sedan01.vmdl",
+      "Pos": [
+        2181.91,
+        1104.17,
+        164.78
+      ],
+      "Ang": [
+        -1.85,
+        154.41,
+        1.05
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/barrier_concrete_kit_01/barrier_concrete_01.vmdl",
+      "Pos": [
+        2015.91,
+        1132.06,
+        169.03
+      ],
+      "Ang": [
+        1.26,
+        2.72,
+        0.55
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/de_overpass/vertical_barrier/vertical_barrier_full.vmdl",
+      "Pos": [
+        2019.74,
+        1226.42,
+        171.06
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/de_overpass/vertical_barrier/vertical_barrier_full.vmdl",
+      "Pos": [
+        2022.97,
+        1029.49,
+        165.46
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/nuke_forklift/nuke_tire_stack.vmdl",
+      "Pos": [
+        2131.29,
+        1223.6,
+        176.76
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        2208.91,
+        1198.94,
+        178.92
+      ],
+      "Ang": [
+        1.63,
+        -91.52,
+        -0.45
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_01_37x37x74.vmdl",
+      "Pos": [
+        2209.52,
+        1190.64,
+        250.76
+      ],
+      "Ang": [
+        1.2,
+        -121.15,
+        -1.2
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    }
+  ]
+}

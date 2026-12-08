@@ -1,0 +1,1227 @@
+{
+  "Map": "de_ancient",
+  "WorkshopId": "",
+  "Items": [
+    /// ЗАКРЫВАЕТ МИД — квота 4, тип пустой
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        0.01,
+        -834.78,
+        154
+      ],
+      "Ang": [
+        0,
+        -19.16,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        32.08,
+        -756.06,
+        153.2
+      ],
+      "Ang": [
+        -0,
+        -54.08,
+        -0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_aztec/hr_aztec/aztec_scaffolding/aztec_scaffold_assembly_03.vmdl",
+      "Pos": [
+        -107.7,
+        -834.68,
+        246.06
+      ],
+      "Ang": [
+        0,
+        87.6,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_assembly_100x100_01.vmdl",
+      "Pos": [
+        -47.29,
+        -821.18,
+        227.54
+      ],
+      "Ang": [
+        0,
+        177.6,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_64x64x64.vmdl",
+      "Pos": [
+        -8.35,
+        -779.6,
+        161
+      ],
+      "Ang": [
+        0,
+        -37.25,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_64x64x64.vmdl",
+      "Pos": [
+        30.2,
+        -751.61,
+        225.26
+      ],
+      "Ang": [
+        0,
+        150.17,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/chainlink_fence_001/chainlink_fence_001_128_capped.vmdl",
+      "Pos": [
+        24.37,
+        -878.2,
+        162.08
+      ],
+      "Ang": [
+        0,
+        -40,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/chainlink_fence_001/chainlink_fence_001_128_capped.vmdl",
+      "Pos": [
+        22.94,
+        -868.42,
+        290.08
+      ],
+      "Ang": [
+        29,
+        -40,
+        1
+      ],
+      "Alpha": 0,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/de_overpass/construction/fence/construction_fence_1.vmdl",
+      "Pos": [
+        -416.44,
+        740,
+        223.67
+      ],
+      "Ang": [
+        0,
+        90,
+        45
+      ],
+      "Alpha": 0,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -1353.63,
+        378.62,
+        87.91
+      ],
+      "Ang": [
+        -1.94,
+        82.13,
+        3.27
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -1405,
+        393.49,
+        136.94
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -1357.44,
+        365.77,
+        140.12
+      ],
+      "Ang": [
+        0,
+        158.16,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -1311.42,
+        377.05,
+        141.32
+      ],
+      "Ang": [
+        0,
+        61.77,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -1399.48,
+        381.57,
+        170.64
+      ],
+      "Ang": [
+        0,
+        128.49,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        -1180.45,
+        -920.45,
+        33.73
+      ],
+      "Ang": [
+        1.25,
+        -102.9,
+        -2.25
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        -1109.45,
+        -946.17,
+        34.28
+      ],
+      "Ang": [
+        1.97,
+        -93.12,
+        3.08
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_01_37x37x74.vmdl",
+      "Pos": [
+        -1093.91,
+        -948.8,
+        107.27
+      ],
+      "Ang": [
+        3.65,
+        -151.92,
+        -0.08
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_assembly_100x100_01.vmdl",
+      "Pos": [
+        -1181.26,
+        -898.33,
+        104.58
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/chainlink_fence_001/chainlink_fence_001_256_capped.vmdl",
+      "Pos": [
+        -1087.24,
+        -998.65,
+        17.56
+      ],
+      "Ang": [
+        0,
+        -90,
+        90
+      ],
+      "Alpha": 0,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+    {
+      "Model": "models/props/de_train/hr_train_s2/train_fences/train_fence_wrought_iron_large_gate_01.vmdl",
+      "Pos": [
+        -404.04,
+        804.78,
+        104.71
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": ""
+    },
+
+    /// Б ПЛЕНТ — QuotaType B
+    {
+      "Model": "models/props/de_aztec/hr_aztec/aztec_wood_formwork/aztec_wood_formwork_culvert_barrier_01.vmdl",
+      "Pos": [
+        -196.34,
+        -1839.26,
+        -164.16
+      ],
+      "Ang": [
+        -0.63,
+        -83.86,
+        -7.54
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -113.65,
+        -1767.05,
+        -117.23
+      ],
+      "Ang": [
+        0,
+        -90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -117.77,
+        -1802.58,
+        -84.58
+      ],
+      "Ang": [
+        0,
+        -42.75,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -125.26,
+        -1925.93,
+        -143.99
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -118.8,
+        -1839.68,
+        -79.97
+      ],
+      "Ang": [
+        0,
+        -121.24,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -117.11,
+        -1877.18,
+        -166.76
+      ],
+      "Ang": [
+        0,
+        92.48,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -116.37,
+        -1851.35,
+        -133.88
+      ],
+      "Ang": [
+        0,
+        164.99,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -112.9,
+        -1903.07,
+        -75.93
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        -104.08,
+        -772.94,
+        153
+      ],
+      "Ang": [
+        0,
+        152.87,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_01_37x37x74.vmdl",
+      "Pos": [
+        -91.5,
+        -758.21,
+        224.65
+      ],
+      "Ang": [
+        0,
+        157,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        -76.04,
+        -695.38,
+        154.68
+      ],
+      "Ang": [
+        0,
+        45,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        -42.23,
+        -703.6,
+        226.27
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        -98.91,
+        -879,
+        189.44
+      ],
+      "Ang": [
+        90,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_01_37x37x74.vmdl",
+      "Pos": [
+        -113.45,
+        -836.16,
+        224.49
+      ],
+      "Ang": [
+        0,
+        149.55,
+        -0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/chainlink_fence_001/chainlink_fence_001_256_capped.vmdl",
+      "Pos": [
+        -143.16,
+        -641.83,
+        266.74
+      ],
+      "Ang": [
+        45,
+        180,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/chainlink_fence_001/chainlink_fence_001_256_capped.vmdl",
+      "Pos": [
+        -151.75,
+        -642.19,
+        156.95
+      ],
+      "Ang": [
+        0,
+        180,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_aztec/hr_aztec/aztec_wood_formwork/aztec_wood_formwork_culvert_barrier_01.vmdl",
+      "Pos": [
+        -72.55,
+        729.93,
+        77.62
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -49.53,
+        647.19,
+        131.17
+      ],
+      "Ang": [
+        0,
+        90.25,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -23.29,
+        704.74,
+        123.44
+      ],
+      "Ang": [
+        0,
+        -12.75,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -42.71,
+        814,
+        115.41
+      ],
+      "Ang": [
+        0,
+        -54.5,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -23.89,
+        754.09,
+        120.7
+      ],
+      "Ang": [
+        -171,
+        -120.96,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        -194.12,
+        919.69,
+        77.43
+      ],
+      "Ang": [
+        1.53,
+        130.13,
+        -0.91
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        -278.39,
+        943.67,
+        79.25
+      ],
+      "Ang": [
+        -0.51,
+        57.96,
+        0.64
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_01_37x37x74.vmdl",
+      "Pos": [
+        -232.08,
+        948.52,
+        151.16
+      ],
+      "Ang": [
+        0,
+        -102,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_01_32x32x32.vmdl",
+      "Pos": [
+        -288.49,
+        968.48,
+        149.53
+      ],
+      "Ang": [
+        0,
+        53,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "B"
+    },
+
+    /// А ПЛЕНТ — QuotaType A
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        -1077.66,
+        -1574.68,
+        -29.8
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        -1071.9,
+        -1543.12,
+        103.35
+      ],
+      "Ang": [
+        0,
+        84.1,
+        45
+      ],
+      "Alpha": 0,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        -1742.03,
+        -973.39,
+        -22.42
+      ],
+      "Ang": [
+        4.72,
+        -146.07,
+        0.17
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        -1723.35,
+        -962.94,
+        112.95
+      ],
+      "Ang": [
+        4.72,
+        -145.96,
+        -44.82
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/ar_dizzy/dizzy_metal_sawhorse/dizzy_metal_sawhorse.vmdl",
+      "Pos": [
+        -668.49,
+        1036.54,
+        68.16
+      ],
+      "Ang": [
+        -3.19,
+        100.94,
+        0.03
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/ar_dizzy/dizzy_metal_sawhorse/dizzy_metal_sawhorse.vmdl",
+      "Pos": [
+        -671.18,
+        1099.28,
+        68.71
+      ],
+      "Ang": [
+        -2.94,
+        78.55,
+        1.24
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/ar_dizzy/dizzy_metal_sawhorse/dizzy_metal_sawhorse.vmdl",
+      "Pos": [
+        -686.08,
+        1152.73,
+        66.18
+      ],
+      "Ang": [
+        4.59,
+        115.99,
+        3.09
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/vehicles/swat_van/swat_van_generic_1.vmdl",
+      "Pos": [
+        -847.57,
+        1078.36,
+        66
+      ],
+      "Ang": [
+        0,
+        1.04,
+        -0.01
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -753.22,
+        1383.35,
+        121.87
+      ],
+      "Ang": [
+        -0,
+        98.52,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_aztec/hr_aztec/aztec_wood_formwork/aztec_wood_formwork_culvert_barrier_01.vmdl",
+      "Pos": [
+        -680.45,
+        1389.63,
+        42.71
+      ],
+      "Ang": [
+        -0.04,
+        88.24,
+        -1.26
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_limo_lowpoly.vmdl",
+      "Pos": [
+        -1297.52,
+        -1446.04,
+        -23.29
+      ],
+      "Ang": [
+        0,
+        -139.39,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/nuke_cars/nuke_sedan01.vmdl",
+      "Pos": [
+        -1464.77,
+        -1473.86,
+        -23.35
+      ],
+      "Ang": [
+        0.14,
+        -14.04,
+        0.05
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_64x64x64.vmdl",
+      "Pos": [
+        -1201.45,
+        -1302.29,
+        -22.22
+      ],
+      "Ang": [
+        -0.07,
+        -83.84,
+        -1.33
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        -1239,
+        -1363.43,
+        -22.32
+      ],
+      "Ang": [
+        1.15,
+        -63.19,
+        -1.15
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/nuke_cars/nuke_truck_01.vmdl",
+      "Pos": [
+        -1311.92,
+        -1607.37,
+        -27.78
+      ],
+      "Ang": [
+        3.24,
+        -4.93,
+        -0.5
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/nuke_forklift/nuke_forklift_base.vmdl",
+      "Pos": [
+        -1357.63,
+        -1610.06,
+        -19.82
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 4,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/chainlink_fence_001/chainlink_fence_001_256_capped.vmdl",
+      "Pos": [
+        -681.32,
+        1005.69,
+        195.3
+      ],
+      "Ang": [
+        30,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/chainlink_fence_001/chainlink_fence_001_256_capped.vmdl",
+      "Pos": [
+        -680.62,
+        1005.39,
+        68
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_aztec/hr_aztec/aztec_scaffolding/aztec_scaffold_spillway_barrier_01.vmdl",
+      "Pos": [
+        -1802.33,
+        -711.69,
+        67.62
+      ],
+      "Ang": [
+        0,
+        180,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_aztec/hr_aztec/aztec_wood_formwork/aztec_wood_formwork_retaining_01.vmdl",
+      "Pos": [
+        -1774,
+        -524.84,
+        118.41
+      ],
+      "Ang": [
+        0,
+        180,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_aztec/hr_aztec/aztec_wood_formwork/aztec_wood_formwork_retaining_02.vmdl",
+      "Pos": [
+        -1795.85,
+        -526.17,
+        149.05
+      ],
+      "Ang": [
+        0,
+        -175.02,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_aztec/hr_aztec/aztec_scaffolding/aztec_scaffold_assembly_03.vmdl",
+      "Pos": [
+        -1779.52,
+        -591.23,
+        139
+      ],
+      "Ang": [
+        125,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl",
+      "Pos": [
+        -1870.09,
+        -625.02,
+        65.91
+      ],
+      "Ang": [
+        3,
+        5,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_aztec/hr_aztec/aztec_wood_formwork/aztec_wood_formwork_culvert_barrier_01.vmdl",
+      "Pos": [
+        -1057.63,
+        -169.54,
+        104
+      ],
+      "Ang": [
+        0,
+        87.95,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -1073.7,
+        -88.42,
+        126.26
+      ],
+      "Ang": [
+        0,
+        -91,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -1136.23,
+        -83.87,
+        169.69
+      ],
+      "Ang": [
+        0,
+        -164.14,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -1106.85,
+        -173.61,
+        117.19
+      ],
+      "Ang": [
+        -0.4,
+        -151.02,
+        -0.28
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -1091.96,
+        -233.3,
+        103.16
+      ],
+      "Ang": [
+        -2.48,
+        161.99,
+        6.79
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -1117.46,
+        -211.77,
+        143.99
+      ],
+      "Ang": [
+        69.35,
+        -170.92,
+        35.28
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -1125.01,
+        -144.44,
+        191.58
+      ],
+      "Ang": [
+        0,
+        -74.75,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl",
+      "Pos": [
+        -1137.48,
+        -208.7,
+        211.25
+      ],
+      "Ang": [
+        15.12,
+        4.22,
+        -25.07
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    }
+  ]
+}

@@ -17,6 +17,7 @@ public partial class BlockingZonesPlugin
     internal const string Hidden = "bz-hidden";
     internal const int MenuRows = 8; // tools/gen_layout.py ROWS
 
+    private const string LayoutEntityName = "BlockingZones_Hud";
     private CCSCustomHudLayout? _layout;
     private readonly HudSlot[] _hud = Enumerable.Range(0, 64).Select(_ => new HudSlot()).ToArray();
     private bool _force;
@@ -37,6 +38,8 @@ public partial class BlockingZonesPlugin
             Add(RootMenu, Hidden);
             Add(RootPrev, Hidden);
             Add(RootNote, Hidden);
+            Add(RootOpenVote, Hidden);
+            for (int i = 0; i < VoteRows; i++) Add($"bz-open-vote-{i}", Hidden);
             Add("bz-card", "c-off");
             Add("bz-now", "c-off");
             Add("bz-p-state", "p-ok");
@@ -70,6 +73,7 @@ public partial class BlockingZonesPlugin
                 Logger.LogWarning("custom_hud_layout could not be created");
                 return false;
             }
+            if (e.Entity != null) e.Entity.Name = LayoutEntityName;
             e.StrLayout = Cfg.LayoutPath;
             e.DispatchSpawn();
             if (!e.IsValid) return false;
@@ -98,7 +102,7 @@ public partial class BlockingZonesPlugin
         try
         {
             foreach (var e in Utilities.FindAllEntitiesByDesignerName<CCSCustomHudLayout>("custom_hud_layout").ToList())
-                if (e.IsValid && string.Equals(e.StrLayout, Cfg.LayoutPath, StringComparison.OrdinalIgnoreCase))
+                if (e.IsValid && e.Entity?.Name == LayoutEntityName)
                     e.Remove();
         }
         catch (Exception ex)
@@ -128,6 +132,7 @@ public partial class BlockingZonesPlugin
             if (p is not { IsValid: true, IsBot: false } || p.Slot is < 0 or >= 64) continue;
             if (_previews.TryGetValue(p.Slot, out var pv)) DrawPreview(p, pv);
             else if (_views[p.Slot] != null) Render(p);
+            else if (DrawOpenVote(p)) _layout.SetInputCaptureEnabled(p, true);
         }
     }
 
@@ -159,6 +164,7 @@ public partial class BlockingZonesPlugin
             for (int lv = 1; lv <= 10; lv++) SetClass(player, "bz-n-ladder", "lv-" + lv, false);
             SetClass(player, RootNote, "n-show", false);
             SetClass(player, "bz-n-timer-fill", "t-run", false);
+            _layout.SetInputCaptureEnabled(player, DrawOpenVote(player));
         }
         finally
         {

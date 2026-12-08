@@ -15,23 +15,29 @@
 ## English
 
 Author: **Rimmer**. A CS2 / CounterStrikeSharp plugin inspired by BlockingZones 1.3 (CS:GO, Drumanid).
-While the server has few **alive** players, passages on the map are closed with props (`prop_dynamic`).
-Every item has its own quota: it stays while alive T+CT players are **fewer** than its quota.
+BlockingZones closes passages with props while the T and CT teams are below a configured player quota. Admins place the props in game, assign them to groups and save a layout for each map.
 
-Current version: **0.1.5**. Needs CounterStrikeSharp 1.0.374+ (built against 1.0.377, .NET 10) and
-[PanoramaMenuManager](https://github.com/RRimmer/PanoramaMenuManagerCS2) core **1.3.00+**.
+Version **0.3.0** requires .NET 10, CounterStrikeSharp 1.0.374+ (built against 1.0.377) and PanoramaMenuManager core 1.3.00+. The vote panel uses PMM’s `pmm:paint` capability. [PanoramaMenuManager](https://github.com/RRimmer/PanoramaMenuManagerCS2)
 
-- Own green Panorama layout **bz**: menu, preview key strip, "Part of the map is closed" banner.
-  Controlled **only with number keys** 1–9 and 0 (PMM `NumberKeyPressed`): no mouse, no chat commands.
-- Per-item quota, only alive T+CT are counted (bots optional), nothing spawns in warmup.
-  Spawn on `round_freeze_end` with a fallback timer.
+- Admins operate `!bz` and the placement preview with number keys 1–9 and 0. Players open `!open` or `/open` and click a row in a matching left-side Panorama panel. Each row shows its vote count.
+- Props are created once and then only switched closed / open (`TurnOn`/`TurnOff` + `EnableCollision`/`DisableCollision`, or `"HideMode": "teleport"`); the state is applied on `round_start`, so it is visible during the freeze time.
+- Eligible unlocked groups A–H close in order, one per round. Locked groups and ungrouped items stay closed until their quota is reached. Team sizes are counted at round end, optionally including bots.
+- During warmup, items with a finite quota are open. Decorations with an infinite quota (∞) remain visible and solid throughout the map.
 - Placement preview: a ghost follows the crosshair and lines up with the surface normal; 1 place, 2/3/4 rotate X/Y/Z, 5 reset, 0 cancel.
 - Item settings: move (forward / back / left / right from the view, up / down, put back), rotation, visibility, quota, delete.
-  Move and rotation steps are switched with key 7 and set in the config (`MoveSteps`, `RotateSteps`).
+  Key 7 cycles movement steps (10, 45, 1 units) or rotation steps (45°, 10°, 1°). After placement, the item settings open by default. Change this with `Preview.OpenSettingsAfterPlace`.
+- Use key 4 in `!bz` to edit all items or a quota group together. Admins can also hide finite-quota items through the end of the next round or map. Manual hiding takes priority over a player vote.
 - One JSON per map (`maps/<map>.json`, `maps/workshop/<id>/<map>.json`), `config.jsonc` and `items.jsonc` with comments.
-- "Create item" → section → model. `items.jsonc` ships 7 sections with 133 CS2 models (fences, doors and shutters, walls and barriers, containers and crates, pallets and barrels, vehicles, misc), sections and models each with a Russian and English name: `"Name": { "ru": "…", "en": "…" }` — the menu shows the player's language.
-- Notifications: chat and / or the bz banner with fade in / out and a countdown bar.
+- “Create item” opens the model catalog. The supplied `items.jsonc` has 350 entries in 16 sections, including map-specific bombsite props. Names are localized in Russian and English.
+- Notifications appear in chat and in the Panorama banner by default (`MessageMode = 3`).
+- Ten optional map layouts are available in [templates/maps](templates/maps).
 - `templates/de_mirage.json` — a ready de_mirage layout converted from a CS:GO config (not created automatically).
+
+### Player voting
+
+By default, four living T/CT players are required to open the vote. Each connected human, including spectators, can vote once and change their choice until a result passes. The threshold is 66% of eligible connected players, rounded up. With four eligible players, three must agree. Set `Open.CountBots` to include bots in both counts.
+
+Players can open the entire map. When at least two groups have finite-quota items, they can also open a single group, closing the other finite-quota items. The result lasts until the map changes. Set `Open.Command` to an empty string to disable voting.
 
 ### Screenshots
 
@@ -43,7 +49,7 @@ Current version: **0.1.5**. Needs CounterStrikeSharp 1.0.374+ (built against 1.0
 
 | Folder | What it is |
 | --- | --- |
-| `BlockingZones` | The plugin: `Plugin.cs` (commands, events, round logic), `Menus.cs` (screens and keys), `Preview.cs` (ghost), `Props.cs` (spawn, render, trace), `Hud.cs` (bz layout driver), `Notify.cs` (chat / banner), `Storage.cs` (files), `Config.cs`, `Templates.cs` (commented config) |
+| `BlockingZones` | Plugin code. `Rounds.cs` and `StateOverrides.cs` determine which passages close. `OpenVote.cs` handles voting. `Menus.cs` and `AdminMenus.cs` implement the admin screens. |
 | `BlockingZones/lang` | `ru.json`, `en.json` |
 | `BlockingZones/panorama` | Client files for the MultiAddonManager addon: `bz.xml`, `bz.css` |
 | `tools` | `gen_layout.py` — generates the panorama files (`python3 tools/gen_layout.py`); `build-addon.cmd` — compiles them into your client addon |
@@ -80,23 +86,29 @@ License: GPL-3.0.
 ## Русский
 
 Автор: **Rimmer**. Плагин для CS2 / CounterStrikeSharp, вдохновлён BlockingZones 1.3 (CS:GO, Drumanid).
-Пока на сервере мало **живых** игроков, проходы на карте закрываются предметами (`prop_dynamic`).
-У каждого предмета своя квота: предмет стоит, пока живых игроков T+CT **меньше** его квоты.
+BlockingZones закрывает проходы, пока в командах T и CT мало игроков. Админ расставляет предметы прямо в игре, задаёт им квоты и группы и сохраняет раскладку для каждой карты.
 
-Текущая версия: **0.1.5**. Нужны CounterStrikeSharp 1.0.374+ (собрано под 1.0.377, .NET 10) и
-[PanoramaMenuManager](https://github.com/RRimmer/PanoramaMenuManagerCS2) core **1.3.00+**.
+Для версии **0.3.0** нужны .NET 10, CounterStrikeSharp 1.0.374+ (собрано под 1.0.377) и PanoramaMenuManager core 1.3.00+. Для панели голосования нужен интерфейс PMM `pmm:paint`. [PanoramaMenuManager](https://github.com/RRimmer/PanoramaMenuManagerCS2)
 
-- Своя зелёная панорама **bz**: меню, полоса клавиш предпросмотра, баннер «Часть карты закрыта».
-  Управление **только цифрами** 1–9 и 0 (`NumberKeyPressed` PMM): без мыши и без чат-команд.
-- Квота на каждый предмет, считаются только живые T+CT (боты — по настройке), в разминке предметы не спавнятся.
-  Спавн на `round_freeze_end` с резервным таймером.
+- Админ управляет меню `!bz` и предпросмотром цифрами 1–9 и 0. Игроки открывают `!open` или `/open` и голосуют мышью. Панель находится слева, как `!bz`. Напротив каждого варианта виден счётчик голосов.
+- Пропы создаются один раз и дальше только переключаются «закрыт / открыт» (`TurnOn`/`TurnOff` + `EnableCollision`/`DisableCollision` или `"HideMode": "teleport"`); состояние применяется на `round_start` — видно уже во время заморозки.
+- Незаблокированные группы A–H с ненабранной квотой закрываются по очереди, по одной за раунд. Заблокированные группы и предметы без типа закрыты, пока не набрана квота. Игроки T и CT считаются в конце раунда, учёт ботов настраивается.
+- В разминке предметы с конечной квотой открыты. Декорации с квотой ∞ видны и сохраняют коллизию на протяжении всей карты.
 - Предпросмотр установки: призрак за прицелом, ориентация по нормали поверхности; 1 поставить, 2/3/4 поворот X/Y/Z, 5 сброс, 0 отмена.
 - Настройки предмета: передвинуть (вперёд / назад / влево / вправо от взгляда, вверх / вниз, вернуть), поворот, видимость, квота, удаление.
-  Шаги передвижения и поворота переключаются клавишей 7 и задаются в конфиге (`MoveSteps`, `RotateSteps`).
+  Клавиша 7 переключает шаг передвижения (10, 45, 1 юнит) или поворота (45°, 10°, 1°). После установки открываются настройки предмета. Это задаёт `Preview.OpenSettingsAfterPlace`.
+- Пункт 4 в `!bz` позволяет редактировать все предметы сразу или выбрать группу по типу квоты. Админ может скрыть предметы с конечной квотой до конца следующего раунда или карты. Ручное скрытие имеет приоритет над голосованием.
 - JSON на каждую карту (`maps/<map>.json`, `maps/workshop/<id>/<map>.json`), `config.jsonc` и `items.jsonc` с комментариями.
-- «Создать предмет» → раздел → модель. В `items.jsonc` 7 разделов и 133 модели CS2 (заборы, двери и рольставни, стены и барьеры, контейнеры и ящики, поддоны и бочки, транспорт, разное), у разделов и моделей название на русском и английском: `"Name": { "ru": "…", "en": "…" }` — меню показывает язык игрока.
-- Уведомления: чат и / или баннер bz с плавным появлением и угасанием и полоской-таймером.
+- Пункт «Создать предмет» открывает каталог. В комплектном `items.jsonc` 350 записей в 16 разделах, в том числе предметы для плентов разных карт. Названия доступны на русском и английском.
+- По умолчанию уведомления появляются в чате и на баннере Panorama (`MessageMode = 3`).
+- В [templates/maps](templates/maps) есть готовые раскладки для десяти карт.
 - `templates/de_mirage.json` — готовая раскладка de_mirage, перенесённая из конфига CS:GO (сама не создаётся).
+
+### Голосование игроков
+
+По умолчанию для открытия меню нужны четыре живых игрока T/CT. Голосовать могут все подключённые игроки, включая наблюдателей. Каждый может изменить свой голос до подведения итога. Для победы нужны 66% голосов от числа учитываемых подключённых игроков с округлением вверх. При четырёх игроках нужны три голоса. `Open.CountBots` включает ботов в оба подсчёта.
+
+Игроки могут открыть всю карту. Если предметы с конечной квотой есть хотя бы в двух группах, можно открыть одну группу. Тогда остальные предметы с конечной квотой закроются. Результат действует до смены карты. Чтобы отключить голосование, задай пустую строку в `Open.Command`.
 
 ### Скриншоты
 
@@ -108,7 +120,7 @@ License: GPL-3.0.
 
 | Папка | Что это |
 | --- | --- |
-| `BlockingZones` | Плагин: `Plugin.cs` (команды, события, логика раунда), `Menus.cs` (экраны и клавиши), `Preview.cs` (призрак), `Props.cs` (спавн, рендер, трейс), `Hud.cs` (управление панорамой bz), `Notify.cs` (чат / баннер), `Storage.cs` (файлы), `Config.cs`, `Templates.cs` (конфиг с комментариями) |
+| `BlockingZones` | Исходники плагина. `Rounds.cs` и `StateOverrides.cs` определяют, какие проходы закрыты. `OpenVote.cs` отвечает за голосование, `Menus.cs` и `AdminMenus.cs` — за меню админа. |
 | `BlockingZones/lang` | `ru.json`, `en.json` |
 | `BlockingZones/panorama` | Клиентские файлы для аддона MultiAddonManager: `bz.xml`, `bz.css` |
 | `tools` | `gen_layout.py` — генерирует файлы панорамы (`python3 tools/gen_layout.py`); `build-addon.cmd` — компилирует их в ваш клиентский аддон |

@@ -16,9 +16,11 @@ public partial class BlockingZonesPlugin
     private List<CatalogEntry> _catalog = new();          // all models (lookup, precache)
     private List<CatalogCategory> _categories = new();    // the same models by section (menu)
 
-    // Every item of the current map, spawned this round or not. "Save" writes all of them,
-    // so items hidden by the quota are not lost (the CS:GO plugin saved only the spawned entities).
+    // Every item of the current map, closed this round or not. "Save" writes all of them,
+    // so items opened by the quota are not lost (the CS:GO plugin saved only the spawned entities).
     private readonly List<BzItem> _items = new();
+    // Quota types (groups) of this map locked against the rotation: closed every round until the quota.
+    private readonly HashSet<string> _typeLocks = new();
     private string _mapName = "";
     private string _workshopId = "";
     private string _mapFile = "";
@@ -210,6 +212,8 @@ public partial class BlockingZonesPlugin
     private void LoadMap(string mapName)
     {
         _items.Clear();
+        _typeLocks.Clear();
+        ResetRoundState();
         _dirty = false;
         _mapName = mapName ?? "";
         _workshopId = FindWorkshopId(_mapName) ?? "";
@@ -227,10 +231,19 @@ public partial class BlockingZonesPlugin
         {
             try
             {
-                foreach (var it in ReadItems(File.ReadAllText(path)))
+                var (items, locks) = ReadMap(File.ReadAllText(path));
+                foreach (var it in items)
                 {
                     it.Normalize();
                     if (it.Model != "") _items.Add(it);
+                }
+                if (locks != null)
+                {
+                    foreach (var (type, locked) in locks)
+                    {
+                        string t = QuotaTypes.Normalize(type);
+                        if (locked && t != "") _typeLocks.Add(t);
+                    }
                 }
             }
             catch (Exception e)
@@ -239,12 +252,14 @@ public partial class BlockingZonesPlugin
             }
         }
 
-        Logger.LogInformation("Map {Map}{Ws}: {Count} items ({File})", _mapName,
-            _workshopId == "" ? "" : $" (workshop {_workshopId})", _items.Count, path);
+        Logger.LogInformation("Map {Map}{Ws}: {Count} items, locked groups: {Locks} ({File})", _mapName,
+            _workshopId == "" ? "" : $" (workshop {_workshopId})", _items.Count,
+            _typeLocks.Count == 0 ? "-" : string.Join(",", _typeLocks.OrderBy(t => t)), path);
     }
 
-    // { "Map", "WorkshopId", "Items": [...] } or just [...] (hand-written files).
-    private static List<BzItem> ReadItems(string json)
+    // { "Map", "WorkshopId", "TypeLocks", "Items": [...] } or just [...] (hand-written files).
+    // Files of 0.1.x have no QuotaType / TypeLocks: no type, nothing locked.
+    private static (List<BzItem> Items, Dictionary<string, bool>? Locks) ReadMap(string json)
     {
         using var doc = JsonDocument.Parse(json, new JsonDocumentOptions
         {
@@ -253,10 +268,13 @@ public partial class BlockingZonesPlugin
         });
 
         if (doc.RootElement.ValueKind == JsonValueKind.Array)
-            return doc.RootElement.Deserialize<List<BzItem>>(Json.Read) ?? new();
+            return (doc.RootElement.Deserialize<List<BzItem>>(Json.Read) ?? new(), null);
 
-        return doc.RootElement.Deserialize<MapFile>(Json.Read)?.Items ?? new();
+        var file = doc.RootElement.Deserialize<MapFile>(Json.Read);
+        return (file?.Items ?? new(), file?.TypeLocks);
     }
+
+    private static List<BzItem> ReadItems(string json) => ReadMap(json).Items;
 
     // Writes every item of the map. Returns the number written or -1 on error.
     internal int SaveMap()
@@ -267,13 +285,16 @@ public partial class BlockingZonesPlugin
             {
                 Map = _mapName,
                 WorkshopId = _workshopId,
+                TypeLocks = _typeLocks.Count == 0 ? null : _typeLocks.OrderBy(t => t).ToDictionary(t => t, _ => true),
                 Items = _items.Select(i => new BzItem
                 {
                     Model = i.Model,
                     Pos = i.Pos.Select(Round).ToArray(),
                     Ang = i.Ang.Select(Round).ToArray(),
                     Alpha = i.Alpha,
-                    Quota = i.Quota
+                    Quota = i.Quota,
+                    QuotaType = i.QuotaType,
+                    QuotaInfinite = i.QuotaInfinite
                 }).ToList()
             };
 

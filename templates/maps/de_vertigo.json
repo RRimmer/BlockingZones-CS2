@@ -1,0 +1,315 @@
+{
+  "Map": "de_vertigo",
+  "WorkshopId": "",
+  "Items": [
+    /// ЗАКРЫВАЕТ МИД — таких предметов нет (мид всегда открыт)
+
+    /// Б ПЛЕНТ — QuotaType B
+    {
+      "Model": "models/props/de_nuke/hr_nuke/metal_crate_001/metal_crate_001_128x112x256.vmdl",
+      "Pos": [
+        -1662.39,
+        716.46,
+        11776
+      ],
+      "Ang": [
+        0,
+        89.93,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/crate_ibc_kit_01/crate_ibc_kit_large_01_a.vmdl",
+      "Pos": [
+        -1675.8,
+        719.23,
+        11904.03
+      ],
+      "Ang": [
+        0,
+        -1.23,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/crates/military_case_02.vmdl",
+      "Pos": [
+        -1674.01,
+        621.7,
+        11904.03
+      ],
+      "Ang": [
+        0,
+        29.11,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_overpass/construction/power_generator/power_generator_1.vmdl",
+      "Pos": [
+        -1652.64,
+        793.66,
+        11904.03
+      ],
+      "Ang": [
+        0,
+        -2.14,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        -1663.72,
+        705.82,
+        11904.03
+      ],
+      "Ang": [
+        0,
+        88.5,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_scaffolds/dust_roof_scaffolds_tunnels_01.vmdl",
+      "Pos": [
+        -2274.78,
+        -637.05,
+        11488
+      ],
+      "Ang": [
+        90,
+        -89.68,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001.vmdl",
+      "Pos": [
+        -1631.89,
+        -267.76,
+        11489.14
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+
+    /// А ПЛЕНТ — QuotaType A
+    {
+      "Model": "models/props/de_vertigo/construction_stack_plywood_01.vmdl",
+      "Pos": [
+        -988.96,
+        -0.19,
+        11776
+      ],
+      "Ang": [
+        0,
+        90.03,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_vertigo/construction_stack_plywood_01.vmdl",
+      "Pos": [
+        -988.45,
+        -3.62,
+        11808.03
+      ],
+      "Ang": [
+        0,
+        89.59,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_vertigo/plywood_leaning.vmdl",
+      "Pos": [
+        -989.01,
+        32.39,
+        11810.78
+      ],
+      "Ang": [
+        0,
+        89.59,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_vertigo/insulation_wallinsert_128_01.vmdl",
+      "Pos": [
+        -986.41,
+        19.81,
+        11840.06
+      ],
+      "Ang": [
+        0,
+        -0.53,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_vertigo/pallet_cinderblock01.vmdl",
+      "Pos": [
+        -942.42,
+        -19.41,
+        11840.06
+      ],
+      "Ang": [
+        0,
+        -178.59,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_vertigo/pallet_cinderblock01.vmdl",
+      "Pos": [
+        -990.43,
+        -18.91,
+        11840.06
+      ],
+      "Ang": [
+        0,
+        -46.36,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_vertigo/barrel_group_tintable_01.vmdl",
+      "Pos": [
+        -1035.73,
+        -18,
+        11840.06
+      ],
+      "Ang": [
+        0,
+        90.78,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_vertigo/pallet_stack01.vmdl",
+      "Pos": [
+        -934.28,
+        -5.52,
+        11776
+      ],
+      "Ang": [
+        0,
+        90.1,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/chainlink_fence_001/chainlink_fence_001_256.vmdl",
+      "Pos": [
+        -898.74,
+        59.19,
+        11776
+      ],
+      "Ang": [
+        0,
+        89.67,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/metal_gates_kit_01/metal_gate_folding_01_128x128_a_closed.vmdl",
+      "Pos": [
+        -732.89,
+        522.62,
+        11776
+      ],
+      "Ang": [
+        0,
+        90.52,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_vertigo/fencerail_constructionnetting_01.vmdl",
+      "Pos": [
+        -1277.51,
+        -84.27,
+        11491
+      ],
+      "Ang": [
+        0,
+        89.49,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/de_overpass/construction/traffic_cone_1.vmdl",
+      "Pos": [
+        -1299.13,
+        -167.33,
+        11488
+      ],
+      "Ang": [
+        0,
+        159.36,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    }
+  ]
+}

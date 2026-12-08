@@ -1,0 +1,379 @@
+{
+  "Map": "de_train",
+  "WorkshopId": "",
+  "Items": [
+    /// ЗАКРЫВАЕТ МИД — таких предметов нет (мид всегда открыт)
+
+    /// Б ПЛЕНТ — QuotaType B
+    {
+      "Model": "models/props/de_train/hr_train_s2/train_doors/train_door_old_factory_large_01.vmdl",
+      "Pos": [
+        1711.65,
+        -1623.1,
+        -318.8
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        965.51,
+        -1024.91,
+        -360.71
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        939.19,
+        -1026.31,
+        -234.56
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        433.99,
+        -988.96,
+        -232.56
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        711.27,
+        -1026.84,
+        -234.41
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        722.21,
+        -912.33,
+        -100.37
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        710.18,
+        -811.9,
+        -58.53
+      ],
+      "Ang": [
+        0,
+        0,
+        45
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        940.79,
+        -912.27,
+        -99.83
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        1069.76,
+        -812.65,
+        -59.2
+      ],
+      "Ang": [
+        0,
+        0,
+        45
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_train/hr_train_s2/train_railcars/train_locomotive_shunter_01.vmdl",
+      "Pos": [
+        608.24,
+        -1292.62,
+        -351
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/vehicles/swat_van/swat_van_generic_1.vmdl",
+      "Pos": [
+        951.27,
+        -1139,
+        -343
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/vehicles/swat_van/swat_van_generic_1.vmdl",
+      "Pos": [
+        313.21,
+        -877.33,
+        -291
+      ],
+      "Ang": [
+        -10,
+        -1,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_overpass/vertical_barrier/vertical_barrier_full.vmdl",
+      "Pos": [
+        1056.04,
+        -975.06,
+        -319
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/barrier_concrete_kit_01/barrier_concrete_01.vmdl",
+      "Pos": [
+        944.69,
+        -974.27,
+        -319
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_train/hr_train_s2/train_doors/train_door_folding_industrial_176x192_closed_01.vmdl",
+      "Pos": [
+        -969.48,
+        -746.09,
+        -134
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_train/hr_train_s2/train_fences/train_fence_security_solid_168x96_01.vmdl",
+      "Pos": [
+        -1120.34,
+        -758.81,
+        -102
+      ],
+      "Ang": [
+        0,
+        -90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+
+    /// А ПЛЕНТ — QuotaType A
+    {
+      "Model": "models/props/de_train/hr_train_s2/train_fences/train_fence_security_solid_168x96_01.vmdl",
+      "Pos": [
+        738.28,
+        568.19,
+        -205
+      ],
+      "Ang": [
+        0,
+        180,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_train/hr_train_s2/train_doors/train_door_folding_industrial_176x192_closed_01.vmdl",
+      "Pos": [
+        738.32,
+        179.43,
+        -212
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_train/hr_train_s2/train_doors/train_door_old_factory_large_01.vmdl",
+      "Pos": [
+        672.35,
+        -751.5,
+        -214.49
+      ],
+      "Ang": [
+        0,
+        -90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_train/hr_train_s2/train_doors/train_door_old_factory_large_01.vmdl",
+      "Pos": [
+        -1186.38,
+        -559.22,
+        -88.12
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_doors/dust_door_148x176_01.vmdl",
+      "Pos": [
+        -736.58,
+        861.68,
+        -216
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_train/hr_train_s2/train_railcars/train_locomotive_shunter_01.vmdl",
+      "Pos": [
+        -595.44,
+        1202.06,
+        -156
+      ],
+      "Ang": [
+        0,
+        114,
+        -90
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        -621.8,
+        1053.57,
+        -117.09
+      ],
+      "Ang": [
+        0,
+        144,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    }
+  ]
+}

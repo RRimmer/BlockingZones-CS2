@@ -67,7 +67,10 @@
       { "Name": { "ru": "Простая дверь 56x112", "en": "Simple door 56x112" }, "Model": "models/generic/doors/door_kit_01/door_simple_56_112_01.vmdl" },
       { "Name": { "ru": "Металлическая дверь (Overpass)", "en": "Metal door (Overpass)" }, "Model": "models/props/de_overpass/overpass_metal_door01.vmdl" },
       { "Name": { "ru": "Дверь из жести 80x128", "en": "Sheet-metal door 80x128" }, "Model": "models/props/de_dust/hr_dust/dust_metal_panels/dust_metal_panel_door_80x128.vmdl" },
-      { "Name": { "ru": "Гермодверь (Nuke)", "en": "Blast door (Nuke)" }, "Model": "models/props/de_nuke/hr_nuke/nuke_industrial_props/nuke_industrial_core_door_001a.vmdl" }
+      { "Name": { "ru": "Гермодверь (Nuke)", "en": "Blast door (Nuke)" }, "Model": "models/props/de_nuke/hr_nuke/nuke_industrial_props/nuke_industrial_core_door_001a.vmdl" },
+      { "Name": { "ru": "Двойная дверь Nuke — рама", "en": "Nuke double door — frame" }, "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_double_frame_001_16.vmdl" },
+      { "Name": { "ru": "Дверь Nuke — створка с ручкой", "en": "Nuke door — leaf with handle" }, "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001_lock.vmdl" },
+      { "Name": { "ru": "Дверь Nuke — створка с ручкой (зеркальная)", "en": "Nuke door — leaf with handle (mirrored)" }, "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001b_lock.vmdl" }
     ]
   },
   {
@@ -91,7 +94,18 @@
       { "Name": { "ru": "Шлакоблок", "en": "Cinder block" }, "Model": "models/de_overpass/construction/cinderblock_1/cinderblock_1.vmdl" },
       { "Name": { "ru": "Стопка арматуры", "en": "Rebar stack" }, "Model": "models/props/de_dust/hr_dust/dust_construction/dust_rebar_stack.vmdl" },
       { "Name": { "ru": "Дорожный конус", "en": "Traffic cone" }, "Model": "models/de_overpass/construction/traffic_cone_1.vmdl" },
-      { "Name": { "ru": "Строительные леса", "en": "Scaffolding" }, "Model": "models/props/de_dust/hr_dust/dust_scaffolds/dust_roof_scaffolds_tunnels_01.vmdl" }
+      { "Name": { "ru": "Строительные леса", "en": "Scaffolding" }, "Model": "models/props/de_dust/hr_dust/dust_scaffolds/dust_roof_scaffolds_tunnels_01.vmdl" },
+      { "Name": { "ru": "Люк в полу Nuke 64", "en": "Nuke floor hatch 64" }, "Model": "models/props/de_nuke/hr_nuke/nuke_floor_hatch/nuke_floor_hatch_64.vmdl" },
+      { "Name": { "ru": "Люк в полу Nuke 32", "en": "Nuke floor hatch 32" }, "Model": "models/props/de_nuke/hr_nuke/nuke_floor_hatch/nuke_floor_hatch_32.vmdl" },
+      { "Name": { "ru": "Плоский люк Nuke 64", "en": "Nuke flat hatch 64" }, "Model": "models/props/de_nuke/hr_nuke/nuke_floor_hatch/nuke_floor_hatch_flat_64.vmdl" },
+      { "Name": { "ru": "Деревянный люк (Dust II)", "en": "Wooden trapdoor (Dust II)" }, "Model": "models/props/de_dust/hr_dust/dust_trapdoor/dust_trapdoor.vmdl" },
+      { "Name": { "ru": "Канализационный люк (Dust II)", "en": "Manhole (Dust II)" }, "Model": "models/props/de_dust/hr_dust/dust_manholes/dust_manhole_01.vmdl" },
+      { "Name": { "ru": "Люк (Train)", "en": "Manhole (Train)" }, "Model": "models/props/de_train/hr_t/manhole/manhole.vmdl" },
+      { "Name": { "ru": "Люк (Italy)", "en": "Manhole (Italy)" }, "Model": "models/cs_italy/italy_sewer_kit/italy_manhole_1.vmdl" },
+      { "Name": { "ru": "Крышка люка", "en": "Manhole cover" }, "Model": "models/generic/manholecoverkit_01/manholecover_02.vmdl" },
+      { "Name": { "ru": "Вентиляционный люк", "en": "Vent hatch" }, "Model": "models/generic/building_vent_kit_01/building_vent_02_hatch.vmdl" },
+      { "Name": { "ru": "Решётка канализации (Overpass)", "en": "Sewer grate (Overpass)" }, "Model": "models/de_overpass/sewer/sewer_grate_1.vmdl" },
+      { "Name": { "ru": "Решётка пола 48×48 (Train)", "en": "Floor grate 48×48 (Train)" }, "Model": "models/props/de_train/hr_train_s2/train_steel/train_steel_walkway_floor_grate_48x48_01.vmdl" }
     ]
   },
   {
@@ -161,7 +175,26 @@
       { "Name": { "ru": "Погрузчик", "en": "Forklift" }, "Model": "models/props/de_nuke/hr_nuke/nuke_forklift/nuke_forklift_base.vmdl" },
       { "Name": { "ru": "Багажная тележка", "en": "Baggage cart" }, "Model": "models/generic/baggage_cart_01/baggage_cart_01_body_01.vmdl" },
       { "Name": { "ru": "Тележка торговца", "en": "Market cart" }, "Model": "models/props/de_dust/hr_dust/dust_cart/dust_cart.vmdl" },
-      { "Name": { "ru": "Маневровый локомотив", "en": "Shunter locomotive" }, "Model": "models/props/de_train/hr_train_s2/train_railcars/train_locomotive_shunter_01.vmdl" }
+      { "Name": { "ru": "Маневровый локомотив", "en": "Shunter locomotive" }, "Model": "models/props/de_train/hr_train_s2/train_railcars/train_locomotive_shunter_01.vmdl" },
+      { "Name": { "ru": "БТР", "en": "APC (BTR)" }, "Model": "models/vehicles/btr_01/btr_01_body.vmdl" },
+      { "Name": { "ru": "Броневик SWAT", "en": "SWAT van" }, "Model": "models/vehicles/swat_van/swat_van_generic_1.vmdl" },
+      { "Name": { "ru": "Такси — корпус", "en": "Taxi — body" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_taxi_body.vmdl" },
+      { "Name": { "ru": "Такси — колёса", "en": "Taxi — wheels" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_taxi_wheels.vmdl" },
+      { "Name": { "ru": "Такси — стёкла", "en": "Taxi — glass" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_taxi_glass.vmdl" },
+      { "Name": { "ru": "Такси — шашка", "en": "Taxi — sign" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_taxi_sign.vmdl" },
+      { "Name": { "ru": "Хэтчбек — корпус", "en": "Hatchback — body" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_hatchback_body.vmdl" },
+      { "Name": { "ru": "Хэтчбек — колёса", "en": "Hatchback — wheels" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_hatchback_wheels.vmdl" },
+      { "Name": { "ru": "Хэтчбек — стёкла", "en": "Hatchback — glass" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_hatchback_glass.vmdl" },
+      { "Name": { "ru": "Грузовик — корпус", "en": "Flatbed truck — body" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_flatbed_truck_body.vmdl" },
+      { "Name": { "ru": "Грузовик — колёса", "en": "Flatbed truck — wheels" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_flatbed_truck_wheels.vmdl" },
+      { "Name": { "ru": "Грузовик — стёкла", "en": "Flatbed truck — glass" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_flatbed_truck_glass.vmdl" },
+      { "Name": { "ru": "Разбитая машина — корпус", "en": "Car wreck — body" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_car_wreck_body.vmdl" },
+      { "Name": { "ru": "Лимузин", "en": "Limo" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/dust_limo_lowpoly.vmdl" },
+      { "Name": { "ru": "Машины с Nuke (1)", "en": "Car Nuke (1)" }, "Model": "models/props/de_nuke/hr_nuke/nuke_cars/nuke_sedan01.vmdl" },
+      { "Name": { "ru": "Машины с Nuke (2)", "en": "Car Nuke (2)" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/nuke_compact01.vmdl" },
+      { "Name": { "ru": "Машины с Nuke (3)", "en": "Car Nuke (3)" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/nuke_station_wagon01.vmdl" },
+      { "Name": { "ru": "Машины с Nuke (4)", "en": "Car Nuke (4)" }, "Model": "models/props/de_dust/hr_dust/dust_vehicles/nuke_truck_01.vmdl" },
+      { "Name": { "ru": "Машина с Inferno", "en": "Car Inferno" }, "Model": "models/props/de_inferno/hr_i/car_a/car_a.vmdl" }
     ]
   },
   {
@@ -176,6 +209,235 @@
       { "Name": { "ru": "Металлические козлы", "en": "Metal sawhorse" }, "Model": "models/props/ar_dizzy/dizzy_metal_sawhorse/dizzy_metal_sawhorse.vmdl" },
       { "Name": { "ru": "Пальма", "en": "Palm tree" }, "Model": "models/props/de_dust/hr_dust/foliage/palm_tree_01.vmdl" },
       { "Name": { "ru": "Скала", "en": "Rock" }, "Model": "models/props/dust_massive/rocks/cliff_rock002.vmdl" }
+    ]
+  },
+  {
+  "Category": { "ru": "Cache", "en": "Cache" },
+  "Items": [
+    { "Name": { "ru": "Бетонный забор 256", "en": "Concrete fence 256" }, "Model": "models/de_cache_s2/concrete_fence/ch2_concrete_fence_modular_256.vmdl" },
+    { "Name": { "ru": "Бетонный забор 128", "en": "Concrete fence 128" }, "Model": "models/de_cache_s2/concrete_fence/ch2_concrete_fence_modular_128.vmdl" },
+    { "Name": { "ru": "Бетонный забор 64", "en": "Concrete fence 64" }, "Model": "models/de_cache_s2/concrete_fence/ch2_concrete_fence_modular_64.vmdl" },
+    { "Name": { "ru": "Бетонный забор 256 (с основанием)", "en": "Concrete fence 256 (with base)" }, "Model": "models/de_cache_s2/concrete_fence/ch2_concrete_fence_modular_256_base.vmdl" },
+    { "Name": { "ru": "Бетонный забор 128 (с основанием)", "en": "Concrete fence 128 (with base)" }, "Model": "models/de_cache_s2/concrete_fence/ch2_concrete_fence_modular_128_base.vmdl" },
+    { "Name": { "ru": "Контейнер Cache", "en": "Cache container" }, "Model": "models/de_cache_s2/shipping_container_custom_01/ch2_custom_container_02.vmdl" },
+    { "Name": { "ru": "Контейнер Cache — корпус", "en": "Cache container — body" }, "Model": "models/de_cache_s2/shipping_container_custom_01/ch2_custom_container_body_01.vmdl" },
+    { "Name": { "ru": "Контейнер Cache — дверь", "en": "Cache container — door" }, "Model": "models/de_cache_s2/shipping_container_custom_01/ch2_custom_container_door_01.vmdl" },
+    { "Name": { "ru": "Клетчатая дверь (Cache)", "en": "Checkered door (Cache)" }, "Model": "models/de_cache_s2/doors_checkers_01/ch2_door_checkers_wallbang_01.vmdl" },
+    { "Name": { "ru": "Клетчатая дверь, дерево (Cache)", "en": "Checkered door, wood (Cache)" }, "Model": "models/de_cache_s2/doors_checkers_01/ch2_door_checkers_wallbang_wood_01.vmdl" },
+    { "Name": { "ru": "Дверь (Cache)", "en": "Door (Cache)" }, "Model": "models/de_cache_s2/doors/ch2_door_001.vmdl" },
+    { "Name": { "ru": "Дверь остановки (Cache)", "en": "Bus station door (Cache)" }, "Model": "models/de_cache_s2/bus_station_01/ch2_door_station_01a.vmdl" },
+    { "Name": { "ru": "Обшивка остановки (Cache)", "en": "Bus station paneling (Cache)" }, "Model": "models/de_cache_s2/bus_station_01/ch2_paneling_01.vmdl" },
+    { "Name": { "ru": "Обломки кирпича", "en": "Brick debris" }, "Model": "models/de_cache_s2/debris/debris_kit_01a/debris_brick_01a.vmdl" },
+    { "Name": { "ru": "Обломки металла", "en": "Metal debris" }, "Model": "models/de_cache_s2/debris/debris_kit_01a/debris_metal_01a.vmdl" },
+    { "Name": { "ru": "Дверь Checkers (Cache)", "en": "Checkers door (Cache)" }, "Model": "models/de_cache_s2/doors_checkers_01/ch2_door_checkers_wallbang_01.vmdl" },
+    { "Name": { "ru": "Дверь Checkers, деревянная (Cache)", "en": "Checkers door, wood (Cache)" }, "Model": "models/de_cache_s2/doors_checkers_01/ch2_door_checkers_wallbang_wood_01.vmdl" },
+    { "Name": { "ru": "Решётка-ворота завода A", "en": "Factory window gate A" }, "Model": "models/de_cache_s2/factory_windows_01/ch2_factory_window_gates_01a.vmdl" },
+    { "Name": { "ru": "Решётка-ворота завода B", "en": "Factory window gate B" }, "Model": "models/de_cache_s2/factory_windows_01/ch2_factory_window_gates_02a.vmdl" },
+    { "Name": { "ru": "Вентиляция Cache", "en": "Cache vent" }, "Model": "models/de_cache_s2/newvent/newvent.vmdl" },
+    { "Name": { "ru": "Вентиляционная труба 1", "en": "Vent pipe 1" }, "Model": "models/de_cache_s2/vent_pipe_01/ch2_vent_pipe_01.vmdl" },
+    { "Name": { "ru": "Вентиляционная труба 2", "en": "Vent pipe 2" }, "Model": "models/de_cache_s2/vent_pipe_01/ch2_vent_pipe_02.vmdl" },
+    { "Name": { "ru": "Печь", "en": "Furnace" }, "Model": "models/de_cache_s2/furnace_01/furnace_01.vmdl" },
+    { "Name": { "ru": "Покрасочная станция", "en": "Paint station" }, "Model": "models/de_cache_s2/paint_station_01/paint_station_01.vmdl" },
+    { "Name": { "ru": "Обломки робота", "en": "Robot debris" }, "Model": "models/de_cache_s2/robot_debris_01/robot_debris_01.vmdl" },
+    { "Name": { "ru": "Мемориал Cache", "en": "Cache memorial" }, "Model": "models/de_cache_s2/cache_memorial_01/cache_memorial_01.vmdl" },
+    { "Name": { "ru": "Угол кирпичной стены", "en": "Brick wall corner" }, "Model": "models/de_cache_s2/brick/ch2_brick_corner_001.vmdl" },
+    { "Name": { "ru": "Стол (Cache)", "en": "Table (Cache)" }, "Model": "models/de_cache_s2/table_01/ch2_table_01.vmdl" },
+    { "Name": { "ru": "Схема автобусов", "en": "Bus map" }, "Model": "models/de_cache_s2/bus_map_01/ch2_bus_map_01.vmdl" },
+    { "Name": { "ru": "Вывеска Cache", "en": "Cache sign" }, "Model": "models/de_cache_s2/sign_cache_01/sign_cache_01.vmdl" },
+    { "Name": { "ru": "Вывеска завода", "en": "Factory sign" }, "Model": "models/de_cache_s2/factory_sign_01/ch2_factory_sign_01.vmdl" },
+    { "Name": { "ru": "Фонарь", "en": "Lamp" }, "Model": "models/de_cache_s2/lamp_kit_01a/lamp_01a.vmdl" },
+    { "Name": { "ru": "Бордюр 192", "en": "Curb 192" }, "Model": "models/de_cache_s2/curb_set_01a/curb_set_192_01a.vmdl" }
+  ]
+  },
+  {
+  "Category": { "ru": "Mirage", "en": "Mirage" },
+  "Items": [
+    { "Name": { "ru": "Ворота Mirage A", "en": "Mirage gate A" }, "Model": "models/props/de_mirage/large_door_a.vmdl" },
+    { "Name": { "ru": "Ворота Mirage B", "en": "Mirage gate B" }, "Model": "models/props/de_mirage/large_door_b.vmdl" },
+    { "Name": { "ru": "Ворота Mirage C", "en": "Mirage gate C" }, "Model": "models/props/de_mirage/large_door_c.vmdl" }, // *
+    { "Name": { "ru": "Дверь Mirage (малая)", "en": "Mirage door (small)" }, "Model": "models/props/de_mirage/small_door_b.vmdl" }, // *
+    { "Name": { "ru": "Окно Mirage", "en": "Mirage window" }, "Model": "models/props/de_mirage/window_a.vmdl" },
+    { "Name": { "ru": "Разрушенная стена", "en": "Broken wall" }, "Model": "models/props/de_mirage/broken_wall_1.vmdl" }, // *
+    { "Name": { "ru": "Арка в стене", "en": "Wall arch" }, "Model": "models/props/de_mirage/wall_arch_a1.vmdl" },
+    { "Name": { "ru": "Ржавый забор", "en": "Rusty fence" }, "Model": "models/props/de_mirage/rusted_fence_a.vmdl" },
+    { "Name": { "ru": "Тент на плент", "en": "Bombsite tarp" }, "Model": "models/props/de_mirage/bomb_site_tarp.vmdl" },
+    { "Name": { "ru": "Тент", "en": "Tarp" }, "Model": "models/props/de_mirage/tarp_a.vmdl" },
+    { "Name": { "ru": "Скамейка", "en": "Bench" }, "Model": "models/props/de_mirage/bench_a.vmdl" },
+    { "Name": { "ru": "Диван", "en": "Couch" }, "Model": "models/props/de_mirage/couch_a.vmdl" }, // *
+    { "Name": { "ru": "Ящик с патронами", "en": "Ammo box" }, "Model": "models/props/de_mirage/metal_ammo_box_1.vmdl" },
+    { "Name": { "ru": "Камни", "en": "Rocks" }, "Model": "models/props/de_mirage/base_rocks_a.vmdl" },
+    { "Name": { "ru": "Каменные блоки", "en": "Stone blocks" }, "Model": "models/de_mirage/construction/stoneblock_01c.vmdl" },
+    { "Name": { "ru": "Поддон с грузом", "en": "Loaded pallet" }, "Model": "models/de_mirage/industrial/industrial_wood_pallet/industrial_wood_pallet_01.vmdl" },
+    { "Name": { "ru": "Бетонный пролом 128×128", "en": "Broken concrete 128×128" }, "Model": "models/de_mirage/debris/croncrete/concrete_broken_hole128x128c.vmdl" }
+  ]
+  },
+  {
+    "Category": { "ru": "Пленты: Ancient", "en": "Bombsites: Ancient" },
+    "Items": [
+      { "Name": { "ru": "Ограждение из арматуры 128", "en": "Rebar fence 128" }, "Model": "models/props/de_aztec/hr_aztec/aztec_archaeology/aztec_archaeology_rebar_fence_128_01.vmdl" },
+      { "Name": { "ru": "Ограждение из арматуры 128 (вар. 2)", "en": "Rebar fence 128 (var. 2)" }, "Model": "models/props/de_aztec/hr_aztec/aztec_archaeology/aztec_archaeology_rebar_fence_128_02.vmdl" },
+      { "Name": { "ru": "Ограждение из арматуры 64", "en": "Rebar fence 64" }, "Model": "models/props/de_aztec/hr_aztec/aztec_archaeology/aztec_archaeology_rebar_fence_64_01.vmdl" },
+      { "Name": { "ru": "Деревянный барьер", "en": "Wooden barrier" }, "Model": "models/props/de_aztec/hr_aztec/aztec_wood_formwork/aztec_wood_formwork_culvert_barrier_01.vmdl" },
+      { "Name": { "ru": "Деревянный щит", "en": "Wooden retaining wall" }, "Model": "models/props/de_aztec/hr_aztec/aztec_wood_formwork/aztec_wood_formwork_retaining_01.vmdl" },
+      { "Name": { "ru": "Деревянный щит (вар. 2)", "en": "Wooden retaining wall (var. 2)" }, "Model": "models/props/de_aztec/hr_aztec/aztec_wood_formwork/aztec_wood_formwork_retaining_02.vmdl" },
+      { "Name": { "ru": "Грубые доски", "en": "Rough boards" }, "Model": "models/props/de_aztec/hr_aztec/aztec_wood_formwork/aztec_wood_formwork_rough_board_01.vmdl" },
+      { "Name": { "ru": "Барьер на лесах", "en": "Scaffold barrier" }, "Model": "models/props/de_aztec/hr_aztec/aztec_scaffolding/aztec_scaffold_spillway_barrier_01.vmdl" },
+      { "Name": { "ru": "Строительные леса", "en": "Scaffolding" }, "Model": "models/props/de_aztec/hr_aztec/aztec_scaffolding/aztec_scaffold_assembly_03.vmdl" },
+      { "Name": { "ru": "Леса с брезентом 128", "en": "Scaffold with tarp 128" }, "Model": "models/props/de_aztec/hr_aztec/aztec_scaffolding/aztec_scaffold_128x32x64_tarp_01.vmdl" },
+      { "Name": { "ru": "Брезент на лесах", "en": "Scaffold tarp" }, "Model": "models/props/de_aztec/hr_aztec/aztec_scaffolding/aztec_scaffold_assembly_01_tarp.vmdl" },
+      { "Name": { "ru": "Леса Ancient", "en": "Ancient scaffolding" }, "Model": "models/props/de_ancient/ancient_scaffolding/ancient_scaffold_assembly_03.vmdl" },
+      { "Name": { "ru": "Штабель ящиков Ancient", "en": "Ancient crate stack" }, "Model": "models/props/de_ancient/ancient_crates/ancient_crate_assembly_100x100_01.vmdl" },
+      { "Name": { "ru": "Большая деревянная дверь (рама)", "en": "Large wooden door (frame)" }, "Model": "models/props/de_ancient/ancient_doors/ancient_door_largewood_02_frame.vmdl" },
+      { "Name": { "ru": "Ящики под брезентом", "en": "Crates under tarp" }, "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_assembly_100x100_01_tarp.vmdl" },
+      { "Name": { "ru": "Деревянный ящик 72", "en": "Wooden crate 72" }, "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_02_72x72x72.vmdl" },
+      { "Name": { "ru": "Сито археолога", "en": "Archaeology sifter" }, "Model": "models/props/de_aztec/hr_aztec/aztec_archaeology/aztec_archaeology_tools_sifter_01.vmdl" }
+    ]
+  },
+  {
+    "Category": { "ru": "Пленты: Anubis", "en": "Bombsites: Anubis" },
+    "Items": [
+      { "Name": { "ru": "Ворота мида (Anubis)", "en": "Mid doors (Anubis)" }, "Model": "models/de_anubis/unique/dust_door_mid_doors_01_reskin.vmdl" },
+      { "Name": { "ru": "Большая дверная рама", "en": "Large doorframe" }, "Model": "models/de_anubis/unique/dust_door_large_doorframe_05_reskin.vmdl" },
+      { "Name": { "ru": "Дверь Anubis", "en": "Anubis door" }, "Model": "models/de_anubis/buildings/door01.vmdl" },
+      { "Name": { "ru": "Дверь Anubis (вар. 2)", "en": "Anubis door (var. 2)" }, "Model": "models/de_anubis/buildings/door02.vmdl" },
+      { "Name": { "ru": "Дверь монумента", "en": "Monument door" }, "Model": "models/de_anubis/dust_import/monument_door01.vmdl" },
+      { "Name": { "ru": "Каменная стена 192", "en": "Stone wall 192" }, "Model": "models/de_anubis/structures/wall_detail01_192.vmdl" },
+      { "Name": { "ru": "Разрушенная стена 192", "en": "Broken wall 192" }, "Model": "models/de_anubis/structures/wall_detail01_192_broken.vmdl" },
+      { "Name": { "ru": "Груда камней", "en": "Stone pile" }, "Model": "models/de_anubis/structures/stone_pile01.vmdl" },
+      { "Name": { "ru": "Груда камней (вар. 2)", "en": "Stone pile (var. 2)" }, "Model": "models/de_anubis/structures/stone_pile02.vmdl" },
+      { "Name": { "ru": "Сломанная колонна", "en": "Broken pillar" }, "Model": "models/de_anubis/structures/pillar02_broken_b.vmdl" },
+      { "Name": { "ru": "Каменный блок 76", "en": "Stone block 76" }, "Model": "models/de_anubis/structures/block_4x76x8.vmdl" },
+      { "Name": { "ru": "Стопка деревянных клеток", "en": "Wooden cage stack" }, "Model": "models/de_anubis/market/wooden_cage01_stack01.vmdl" },
+      { "Name": { "ru": "Деревянная клетка", "en": "Wooden cage" }, "Model": "models/de_anubis/market/wooden_cage02.vmdl" },
+      { "Name": { "ru": "Куча сена", "en": "Hay pile" }, "Model": "models/de_anubis/market/hay_pile_01.vmdl" },
+      { "Name": { "ru": "Мешки рынка", "en": "Market sacks" }, "Model": "models/de_anubis/market/market_bag01.vmdl" },
+      { "Name": { "ru": "Лодка", "en": "Boat" }, "Model": "models/de_anubis/vehicles/boat01.vmdl" },
+      { "Name": { "ru": "Высокий ящик", "en": "Tall crate" }, "Model": "models/props/de_dust/hr_dust/dust_crates/dust_crate_style_01_37x37x74.vmdl" },
+      { "Name": { "ru": "Куча мешков", "en": "Bag pile" }, "Model": "models/props/de_dust/hr_dust/dust_garbage_container/dust_trash_bag_pile.vmdl" }
+    ]
+  },
+  {
+    "Category": { "ru": "Пленты: Inferno", "en": "Bombsites: Inferno" },
+    "Items": [
+      { "Name": { "ru": "Рольставня Inferno 128", "en": "Inferno shutter 128" }, "Model": "models/de_inferno/inferno_rollup_door_01/inferno_rollup_door_128_01.vmdl" },
+      { "Name": { "ru": "Рольставня Inferno 68", "en": "Inferno shutter 68" }, "Model": "models/de_inferno/inferno_rollup_door_01/inferno_rollup_door_68_01.vmdl" },
+      { "Name": { "ru": "Рольставня Inferno 56", "en": "Inferno shutter 56" }, "Model": "models/de_inferno/inferno_rollup_door_01/inferno_rollup_door_56_01.vmdl" },
+      { "Name": { "ru": "Рольставня с рамой", "en": "Shutter with frame" }, "Model": "models/props/de_inferno/hr_i/roll_up_door/roll_up_door_b_full.vmdl" },
+      { "Name": { "ru": "Большие ворота Inferno", "en": "Inferno large gate" }, "Model": "models/props/de_inferno/hr_i/large_gate_a/inferno_large_gate.vmdl" },
+      { "Name": { "ru": "Большие ворота Inferno (вар. 2)", "en": "Inferno large gate (var. 2)" }, "Model": "models/props/de_inferno/hr_i/large_gate_a/inferno_large_gate_02.vmdl" },
+      { "Name": { "ru": "Кованые ворота", "en": "Iron gate" }, "Model": "models/props/de_inferno/hr_i/gate_a/gate_a.vmdl" },
+      { "Name": { "ru": "Деревянная дверь Inferno", "en": "Inferno wooden door" }, "Model": "models/props/de_inferno/hr_i/door_a/door_a.vmdl" },
+      { "Name": { "ru": "Деревянная дверь Inferno (вар. 2)", "en": "Inferno wooden door (var. 2)" }, "Model": "models/props/de_inferno/hr_i/door_c/door_c.vmdl" },
+      { "Name": { "ru": "Одинарная дверь", "en": "Single door" }, "Model": "models/props/de_inferno/hr_i/inferno_door_single/inferno_door_single.vmdl" },
+      { "Name": { "ru": "Складные ставни", "en": "Folding shutters" }, "Model": "models/props/de_inferno/hr_i/inferno_folding_shutters/inferno_folding_shutters.vmdl" },
+      { "Name": { "ru": "БТР Inferno", "en": "Inferno APC" }, "Model": "models/props/de_inferno/hr_i/inferno_apc/inferno_apc.vmdl" },
+      { "Name": { "ru": "Телега", "en": "Wagon" }, "Model": "models/props/de_inferno/hr_i/wagon/wagon.vmdl" },
+      { "Name": { "ru": "Поленница", "en": "Wood pile" }, "Model": "models/props/de_inferno/hr_i/wood_pile_a/wood_pile_a.vmdl" },
+      { "Name": { "ru": "Тюк сена", "en": "Hay bale" }, "Model": "models/props/de_inferno/hr_i/hay_bale/hay_bale_a.vmdl" },
+      { "Name": { "ru": "Мешки с цементом", "en": "Concrete bags" }, "Model": "models/props/de_inferno/hr_i/concrete_bag_a/concrete_bags_stack_a.vmdl" },
+      { "Name": { "ru": "Винный ящик", "en": "Wine crate" }, "Model": "models/props/de_inferno/hr_i/inferno_wine_crate/inferno_wine_crate_01.vmdl" },
+      { "Name": { "ru": "Оружейный ящик", "en": "Weapon crate" }, "Model": "models/props/de_inferno/hr_i/weapon_crate_a/weapon_crate_a_metal.vmdl" },
+      { "Name": { "ru": "Бочка", "en": "Barrel" }, "Model": "models/props/de_inferno/hr_i/barrel_a/barrel_a_full.vmdl" },
+      { "Name": { "ru": "Деревянный ящик Inferno", "en": "Inferno wooden crate" }, "Model": "models/de_inferno/wood_crate_01/inferno_crate_wood_01.vmdl" },
+      { "Name": { "ru": "Металлические перила 128", "en": "Metal railing 128" }, "Model": "models/de_inferno/railing_metal_01/inferno_railing_metal_01_128.vmdl" },
+      { "Name": { "ru": "Леса Inferno", "en": "Inferno scaffolding" }, "Model": "models/props/de_inferno/hr_i/inferno_scaffolding_system/inferno_scaffolding_system_01.vmdl" },
+      { "Name": { "ru": "Разрушенная кирпичная стена", "en": "Broken brick wall" }, "Model": "models/props/de_inferno/hr_i/broken_wall_bricks/broken_wall_brick_01.vmdl" }
+    ]
+  },
+  {
+    "Category": { "ru": "Пленты: Nuke", "en": "Bombsites: Nuke" },
+    "Items": [
+      { "Name": { "ru": "Сетка-забор 256", "en": "Chain-link fence 256" }, "Model": "models/props/de_nuke/hr_nuke/chainlink_fence_001/chainlink_fence_001_256_capped.vmdl" },
+      { "Name": { "ru": "Сетка с колючкой 256", "en": "Barbed-wire fence 256" }, "Model": "models/props/de_nuke/hr_nuke/chainlink_fence_001/chainlink_fence_barbwire_001_256.vmdl" },
+      { "Name": { "ru": "Сетка с тентом 256", "en": "Covered fence 256" }, "Model": "models/props/de_nuke/hr_nuke/chainlink_fence_001/chainlink_fence_cover_001_256.vmdl" },
+      { "Name": { "ru": "Откатные ворота 256", "en": "Sliding gate 256" }, "Model": "models/props/de_nuke/hr_nuke/chainlink_fence_001/chainlink_fence_gate_003a_256.vmdl" },
+      { "Name": { "ru": "Рольставня Nuke 256", "en": "Nuke shutter 256" }, "Model": "models/props/de_nuke/hr_nuke/rollup_door_001/rollup_door_001_base_256.vmdl" },
+      { "Name": { "ru": "Рольставня Nuke 192", "en": "Nuke shutter 192" }, "Model": "models/props/de_nuke/hr_nuke/rollup_door_001/rollup_door_001_base_192.vmdl" },
+      { "Name": { "ru": "Металлическая дверь", "en": "Metal door" }, "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001.vmdl" },
+      { "Name": { "ru": "Металлическая дверь с окном", "en": "Metal door with window" }, "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_002_window.vmdl" },
+      { "Name": { "ru": "Большой металлический ящик", "en": "Large metal crate" }, "Model": "models/props/de_nuke/hr_nuke/metal_crate_001/metal_crate_001_128x112x256.vmdl" },
+      { "Name": { "ru": "Металлический ящик 96", "en": "Metal crate 96" }, "Model": "models/props/de_nuke/hr_nuke/metal_crate_001/metal_crate_001_96.vmdl" },
+      { "Name": { "ru": "Металлический ящик 76", "en": "Metal crate 76" }, "Model": "models/props/de_nuke/hr_nuke/metal_crate_001/metal_crate_002_76.vmdl" },
+      { "Name": { "ru": "Бетонный барьер", "en": "Concrete barrier" }, "Model": "models/props/de_nuke/hr_nuke/nuke_concrete_barrier/nuke_concrete_barrier.vmdl" },
+      { "Name": { "ru": "Бетонный блок 128", "en": "Concrete block 128" }, "Model": "models/props/de_nuke/hr_nuke/nuke_concrete_barrier/nuke_concrete_block128.vmdl" },
+      { "Name": { "ru": "Шлагбаум (основание)", "en": "Security barrier base" }, "Model": "models/props/de_nuke/hr_nuke/security_barrier/security_barrier_base.vmdl" },
+      { "Name": { "ru": "Погрузчик", "en": "Forklift" }, "Model": "models/props/de_nuke/hr_nuke/nuke_forklift/nuke_forklift_base.vmdl" },
+      { "Name": { "ru": "Стопка шин", "en": "Tire stack" }, "Model": "models/props/de_nuke/hr_nuke/nuke_forklift/nuke_tire_stack.vmdl" },
+      { "Name": { "ru": "Грузовик Nuke", "en": "Nuke truck" }, "Model": "models/props/de_nuke/hr_nuke/nuke_cars/nuke_truck_01.vmdl" },
+      { "Name": { "ru": "Седан", "en": "Sedan" }, "Model": "models/props/de_nuke/hr_nuke/nuke_cars/nuke_sedan01.vmdl" },
+      { "Name": { "ru": "Промышленная установка", "en": "Machinery" }, "Model": "models/props/de_nuke/hr_nuke/nuke_machinery/nuke_machinery_01.vmdl" },
+      { "Name": { "ru": "Броневик SWAT", "en": "SWAT van" }, "Model": "models/vehicles/swat_van/swat_van_generic_1.vmdl" }
+    ]
+  },
+  {
+    "Category": { "ru": "Пленты: Overpass", "en": "Bombsites: Overpass" },
+    "Items": [
+      { "Name": { "ru": "Строительное ограждение", "en": "Construction fence" }, "Model": "models/de_overpass/construction/fence/construction_fence_1.vmdl" },
+      { "Name": { "ru": "Вертикальное ограждение", "en": "Vertical barrier" }, "Model": "models/de_overpass/vertical_barrier/vertical_barrier_full.vmdl" },
+      { "Name": { "ru": "Вертикальное ограждение (секция)", "en": "Vertical barrier (section)" }, "Model": "models/de_overpass/vertical_barrier/vertical_barrier_01.vmdl" },
+      { "Name": { "ru": "Забор парка 128", "en": "Park fence 128" }, "Model": "models/de_overpass/park_fence/park_fence_128.vmdl" },
+      { "Name": { "ru": "Металлический забор 128", "en": "Metal fence 128" }, "Model": "models/de_overpass/park/metal_fence_top/metal_fence_top_128.vmdl" },
+      { "Name": { "ru": "Рольставня Overpass", "en": "Overpass shutter" }, "Model": "models/de_overpass/overpass_rollup_door/overpass_rollup_door.vmdl" },
+      { "Name": { "ru": "Рольставня Overpass (вар. 2)", "en": "Overpass shutter (var. 2)" }, "Model": "models/de_overpass/overpass_rollup_door/overpass_rollup_door_02.vmdl" },
+      { "Name": { "ru": "Промышленная дверь", "en": "Industrial door" }, "Model": "models/de_overpass/industrial/industrial_door/industrial_door_2_40_92_white.vmdl" },
+      { "Name": { "ru": "Металлическая дверь", "en": "Metal door" }, "Model": "models/props/de_overpass/overpass_metal_door01.vmdl" },
+      { "Name": { "ru": "Металлическая дверь (вар. 2)", "en": "Metal door (var. 2)" }, "Model": "models/props/de_overpass/overpass_metal_door02.vmdl" },
+      { "Name": { "ru": "Большой ящик", "en": "Big crate" }, "Model": "models/de_overpass/overpass_ammo_crate/overpass_ammo_crate_big.vmdl" },
+      { "Name": { "ru": "Мешки с цементом", "en": "Cement bags" }, "Model": "models/de_overpass/construction/cement_bags/cement_bag_stack_64.vmdl" },
+      { "Name": { "ru": "Биг-бэг", "en": "Bulk bag" }, "Model": "models/de_overpass/construction/cargo_big_bag/cargo_big_bag_1.vmdl" },
+      { "Name": { "ru": "Брезент", "en": "Tarp" }, "Model": "models/de_overpass/construction/tarps/overpass_tarp_1.vmdl" },
+      { "Name": { "ru": "Биотуалет", "en": "Portable toilet" }, "Model": "models/de_overpass/construction/portapotty/portapotty_closed.vmdl" },
+      { "Name": { "ru": "Генератор", "en": "Generator" }, "Model": "models/de_overpass/construction/power_generator/power_generator_1.vmdl" },
+      { "Name": { "ru": "Грузовик", "en": "Truck" }, "Model": "models/de_overpass/vehicles/flatnose_truck/flatnose_truck_generic_1.vmdl" },
+      { "Name": { "ru": "Машина под тентом", "en": "Car under tarp" }, "Model": "models/de_overpass/vehicles/car_tarp_cover/car_tarp_cover_1.vmdl" },
+      { "Name": { "ru": "Мусорный контейнер", "en": "Garbage bin" }, "Model": "models/de_overpass/garbage/garbage_bin_01.vmdl" }
+    ]
+  },
+  {
+    "Category": { "ru": "Пленты: Train", "en": "Bombsites: Train" },
+    "Items": [
+      { "Name": { "ru": "Решётчатый забор 96x128", "en": "Security fence 96x128" }, "Model": "models/props/de_train/hr_train_s2/train_fences/train_fence_security_96x128_01.vmdl" },
+      { "Name": { "ru": "Глухой забор 168x96", "en": "Solid fence 168x96" }, "Model": "models/props/de_train/hr_train_s2/train_fences/train_fence_security_solid_168x96_01.vmdl" },
+      { "Name": { "ru": "Решётчатые ворота 96", "en": "Security gate 96" }, "Model": "models/props/de_train/hr_train_s2/train_fences/train_fence_security_gate_96_01.vmdl" },
+      { "Name": { "ru": "Раздвижная решётка", "en": "Scissor gate" }, "Model": "models/props/de_train/hr_train_s2/train_fences/train_fence_scissor_gate_64x128_01.vmdl" },
+      { "Name": { "ru": "Кованые ворота", "en": "Wrought-iron gate" }, "Model": "models/props/de_train/hr_train_s2/train_fences/train_fence_wrought_iron_large_gate_01.vmdl" },
+      { "Name": { "ru": "Складные ворота 176x192", "en": "Folding gate 176x192" }, "Model": "models/props/de_train/hr_train_s2/train_doors/train_door_folding_industrial_176x192_closed_01.vmdl" },
+      { "Name": { "ru": "Откатная промышленная дверь", "en": "Industrial sliding door" }, "Model": "models/props/de_train/hr_train_s2/train_doors/train_door_industrial_sliding_01.vmdl" },
+      { "Name": { "ru": "Ворота старого завода", "en": "Old factory gate" }, "Model": "models/props/de_train/hr_train_s2/train_doors/train_door_old_factory_large_01.vmdl" },
+      { "Name": { "ru": "Рольставня 256x176", "en": "Shutter 256x176" }, "Model": "models/props/de_train/hr_train_s2/train_doors/train_door_rollup_industrial_256x176_01_surface.vmdl" },
+      { "Name": { "ru": "Рольставня 160x160", "en": "Shutter 160x160" }, "Model": "models/props/de_train/hr_train_s2/train_doors/train_door_rollup_industrial_160x160_01_surface.vmdl" },
+      { "Name": { "ru": "Заколоченная дверь", "en": "Boarded-up door" }, "Model": "models/props/de_train/hr_train_s2/train_doors/train_door_old_fancy_01_board_up.vmdl" },
+      { "Name": { "ru": "Двойная дверь", "en": "Double door" }, "Model": "models/props/de_train/hr_train_s2/train_doors/train_door_old_interior_double_01.vmdl" },
+      { "Name": { "ru": "Ворота депо", "en": "Yard gate" }, "Model": "models/props/de_train/hr_t/gate_fence_a/gate_fence_a.vmdl" },
+      { "Name": { "ru": "Металлическая дверь Train", "en": "Train metal door" }, "Model": "models/props/de_train/hr_t/metal_door_m/metal_door_m.vmdl" },
+      { "Name": { "ru": "Вагон", "en": "Railcar" }, "Model": "models/props/de_train/hr_t/train_car_a/train_car_a.vmdl" },
+      { "Name": { "ru": "Маневровый локомотив", "en": "Shunter locomotive" }, "Model": "models/props/de_train/hr_train_s2/train_railcars/train_locomotive_shunter_01.vmdl" },
+      { "Name": { "ru": "Низкий навес 128", "en": "Low shed 128" }, "Model": "models/props/de_train/hr_train_s2/train_shed/train_shed_low_128_01.vmdl" },
+      { "Name": { "ru": "Морской контейнер", "en": "Shipping container" }, "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl" }
+    ]
+  },
+  {
+    "Category": { "ru": "Пленты: Vertigo", "en": "Bombsites: Vertigo" },
+    "Items": [
+      { "Name": { "ru": "Строительное ограждение с сеткой", "en": "Construction netting fence" }, "Model": "models/props/de_vertigo/fencerail_constructionnetting_01.vmdl" },
+      { "Name": { "ru": "Строительное ограждение с сеткой (вар. 2)", "en": "Construction netting fence (var. 2)" }, "Model": "models/props/de_vertigo/fencerail_constructionnetting_02.vmdl" },
+      { "Name": { "ru": "Ограждение из тросов", "en": "Cable fence" }, "Model": "models/props/de_vertigo/fencerail_constructioncables_01.vmdl" },
+      { "Name": { "ru": "Стопка фанеры", "en": "Plywood stack" }, "Model": "models/props/de_vertigo/construction_stack_plywood_01.vmdl" },
+      { "Name": { "ru": "Прислонённая фанера", "en": "Leaning plywood" }, "Model": "models/props/de_vertigo/plywood_leaning.vmdl" },
+      { "Name": { "ru": "Прислонённый гипсокартон", "en": "Leaning drywall" }, "Model": "models/props/de_vertigo/sheetrock_leaning.vmdl" },
+      { "Name": { "ru": "Мешки с цементом", "en": "Concrete bags" }, "Model": "models/props/de_vertigo/concretebags.vmdl" },
+      { "Name": { "ru": "Мешки с цементом (вар. 2)", "en": "Concrete bags (var. 2)" }, "Model": "models/props/de_vertigo/concretebags2.vmdl" },
+      { "Name": { "ru": "Стопка поддонов", "en": "Pallet stack" }, "Model": "models/props/de_vertigo/pallet_stack01.vmdl" },
+      { "Name": { "ru": "Поддон со шлакоблоками", "en": "Pallet with cinder blocks" }, "Model": "models/props/de_vertigo/pallet_cinderblock01.vmdl" },
+      { "Name": { "ru": "Группа бочек", "en": "Barrel group" }, "Model": "models/props/de_vertigo/barrel_group_tintable_01.vmdl" },
+      { "Name": { "ru": "Еврокуб", "en": "IBC tank" }, "Model": "models/props/de_vertigo/ibc/ibc_1_metal.vmdl" },
+      { "Name": { "ru": "Бетономешалка", "en": "Cement mixer" }, "Model": "models/props/de_vertigo/cementmixer.vmdl" },
+      { "Name": { "ru": "Мусорный контейнер", "en": "Dumpster" }, "Model": "models/props/de_vertigo/scrapyarddumpster.vmdl" },
+      { "Name": { "ru": "Биотуалет", "en": "Portable toilet" }, "Model": "models/props/de_vertigo/portapotty01.vmdl" },
+      { "Name": { "ru": "Ящик для инструментов", "en": "Tool lockbox" }, "Model": "models/props/de_vertigo/tool_lockbox_closed.vmdl" },
+      { "Name": { "ru": "Строительные леса", "en": "Scaffolding walkway" }, "Model": "models/props/de_vertigo/scaffolding_walkway_01.vmdl" },
+      { "Name": { "ru": "Катушка кабеля", "en": "Cable spool" }, "Model": "models/props/de_vertigo/spool.vmdl" },
+      { "Name": { "ru": "Стеновая вставка 128", "en": "Wall insert 128" }, "Model": "models/props/de_vertigo/insulation_wallinsert_128_01.vmdl" }
     ]
   }
 ]

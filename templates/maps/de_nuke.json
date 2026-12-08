@@ -1,0 +1,219 @@
+{
+  "Map": "de_nuke",
+  "WorkshopId": "",
+  "Items": [
+    /// ЗАКРЫВАЕТ ВЕНТЫ — тип пустой (мид на Nuke всегда открыт)
+    {
+      "Model": "models/generic/crate_ibc_kit_01/crate_ibc_kit_large_01_a.vmdl",
+      "Pos": [
+        447.5,
+        -1436,
+        -514.6
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": ""
+    },
+
+    /// Б ПЛЕНТ — QuotaType B
+    {
+      "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001_lock.vmdl",
+      "Pos": [
+        -204.06,
+        -667.01,
+        -415.47
+      ],
+      "Ang": [
+        0,
+        -90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001b_lock.vmdl",
+      "Pos": [
+        -83.83,
+        -667.11,
+        -415.47
+      ],
+      "Ang": [
+        0,
+        -90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_windows/dust_rollupdoor_192x128_surface_lod.vmdl",
+      "Pos": [
+        1240.1,
+        -2371.7,
+        -415.47
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001_lock.vmdl",
+      "Pos": [
+        1060.69,
+        -261.6,
+        -415.47
+      ],
+      "Ang": [
+        0,
+        -90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001b_lock.vmdl",
+      "Pos": [
+        1179.4,
+        -261.81,
+        -415.47
+      ],
+      "Ang": [
+        0,
+        -90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+
+    /// А ПЛЕНТ — QuotaType A
+    {
+      "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001.vmdl",
+      "Pos": [
+        1294.04,
+        -362.5,
+        -127.47
+      ],
+      "Ang": [
+        0,
+        180,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/nuke_floor_hatch/nuke_floor_hatch_64.vmdl",
+      "Pos": [
+        1152.82,
+        -442.77,
+        -131
+      ],
+      "Ang": [
+        180,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_dust/hr_dust/dust_windows/dust_rollupdoor_96x128_surface_lod.vmdl",
+      "Pos": [
+        259,
+        -1080.61,
+        -415.78
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001_lock.vmdl",
+      "Pos": [
+        862.6,
+        -1707.66,
+        -415.47
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001b_lock.vmdl",
+      "Pos": [
+        862.87,
+        -1587.93,
+        -415.47
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001_lock.vmdl",
+      "Pos": [
+        -4.87,
+        -1156.15,
+        -415.47
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/props/de_nuke/hr_nuke/metal_door_001/metal_door_001b_lock.vmdl",
+      "Pos": [
+        -124.98,
+        -1155.98,
+        -415.47
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    }
+  ]
+}

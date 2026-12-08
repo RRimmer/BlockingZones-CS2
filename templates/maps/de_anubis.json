@@ -1,0 +1,331 @@
+{
+  "Map": "de_anubis",
+  "WorkshopId": "",
+  "Items": [
+    /// ЗАКРЫВАЕТ МИД — таких предметов нет (мид всегда открыт)
+
+    /// Б ПЛЕНТ — QuotaType B
+    {
+      "Model": "models/de_anubis/structures/wall_detail01_192.vmdl",
+      "Pos": [
+        -1028.84,
+        -736.29,
+        139.66
+      ],
+      "Ang": [
+        0,
+        -57,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_anubis/structures/wall_detail01_192.vmdl",
+      "Pos": [
+        -884.34,
+        -619.78,
+        139.5
+      ],
+      "Ang": [
+        0,
+        -45,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_anubis/structures/wall_detail01_192.vmdl",
+      "Pos": [
+        -19.13,
+        277.9,
+        -87.86
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_anubis/structures/wall_detail01_192.vmdl",
+      "Pos": [
+        -19.1,
+        88.75,
+        -88.04
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_anubis/structures/wall_detail01_192.vmdl",
+      "Pos": [
+        -859.38,
+        2030.49,
+        96.03
+      ],
+      "Ang": [
+        0,
+        59.94,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_anubis/structures/wall_detail01_192.vmdl",
+      "Pos": [
+        -702.88,
+        1929.12,
+        96
+      ],
+      "Ang": [
+        0,
+        54,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/de_anubis/structures/wall_detail01_192.vmdl",
+      "Pos": [
+        -222.71,
+        1451.31,
+        104
+      ],
+      "Ang": [
+        0,
+        90,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        -975.82,
+        -619.61,
+        259.53
+      ],
+      "Ang": [
+        0,
+        45,
+        45
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        -823.02,
+        1955.3,
+        216.03
+      ],
+      "Ang": [
+        0,
+        143.09,
+        45
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "B"
+    },
+
+    /// А ПЛЕНТ — QuotaType A
+    {
+      "Model": "models/de_inferno/inferno_rollup_door_01/inferno_rollup_door_128_01.vmdl",
+      "Pos": [
+        416.9,
+        1356.33,
+        -51
+      ],
+      "Ang": [
+        0,
+        180,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        -710.41,
+        2329.32,
+        28
+      ],
+      "Ang": [
+        0,
+        0,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        -710.45,
+        2320.95,
+        188.15
+      ],
+      "Ang": [
+        0,
+        0,
+        45
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        -297.7,
+        2401.06,
+        24.48
+      ],
+      "Ang": [
+        0,
+        20,
+        0
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x448x136_01.vmdl",
+      "Pos": [
+        -298.66,
+        2391.61,
+        187.63
+      ],
+      "Ang": [
+        0,
+        -160,
+        -45
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/de_anubis/structures/wall_detail01_192.vmdl",
+      "Pos": [
+        876.54,
+        205.84,
+        -100.67
+      ],
+      "Ang": [
+        0,
+        180,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/de_anubis/structures/wall_detail01_192.vmdl",
+      "Pos": [
+        816.47,
+        312.17,
+        -100.45
+      ],
+      "Ang": [
+        0,
+        -97,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        896.73,
+        301.58,
+        3.16
+      ],
+      "Ang": [
+        -1,
+        131,
+        -44
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/de_anubis/structures/wall_detail01_192.vmdl",
+      "Pos": [
+        1031.45,
+        -475.31,
+        48
+      ],
+      "Ang": [
+        0,
+        180,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/de_anubis/structures/wall_detail01_192.vmdl",
+      "Pos": [
+        998.02,
+        -324.62,
+        48
+      ],
+      "Ang": [
+        0,
+        -150,
+        0
+      ],
+      "Alpha": 255,
+      "Quota": 10,
+      "QuotaType": "A"
+    },
+    {
+      "Model": "models/generic/shipping_container_01/shipping_container_01_120x288x136_01.vmdl",
+      "Pos": [
+        1051.81,
+        -398.39,
+        161.02
+      ],
+      "Ang": [
+        0,
+        90,
+        -45
+      ],
+      "Alpha": 0,
+      "Quota": 10,
+      "QuotaType": "A"
+    }
+  ]
+}

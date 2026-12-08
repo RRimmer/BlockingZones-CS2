@@ -11,15 +11,69 @@ public partial class BlockingZonesPlugin
 {
     internal const string NamePrefix = "BZMODELID_";
 
-    // ---------------- Spawn / kill ----------------
+    // ---------------- Props: one per item, switched closed / open ----------------
+    // A prop is created once and then only switched: no Kill + CreateEntity per round.
+    //   closed = drawn + solid (blocks the passage), open = not drawn + no collision.
+    // CS2 has no "Hide" / "Show" inputs (DumpSource2 server.fgd); prop_dynamic has TurnOff / TurnOn
+    // (draw) and DisableCollision / EnableCollision (physics) - that is the switch of HideMode "input".
+    // HideMode "teleport" moves the prop under the map and back instead (one Teleport, also cheap).
+    // A prop is created lazily, the first time its item has to be closed. If the engine removed it
+    // (a round restart cleans up entities that were not created by the map), it is created again.
 
-    internal bool SpawnItem(BzItem it)
+    private const float ParkingZ = -15000f; // HideMode "teleport": far below every playable area
+
+    // Puts the item into the wanted state. Returns false only when a needed prop could not be created.
+    internal bool SetItemState(BzItem it, bool closed)
+    {
+        var e = it.Entity;
+        if (e is not { IsValid: true })
+        {
+            it.Entity = null;
+            it.Closed = false;
+            if (!closed) return true;          // open and no prop: nothing to hide
+            if (!SpawnItem(it)) return false;  // a fresh prop is drawn and solid
+            it.Closed = true;
+            _spawnedCount++;
+            return true;
+        }
+
+        _reusedCount++;
+        if (it.Closed == closed) return true;
+        ApplyState(e, it, closed);
+        it.Closed = closed;
+        return true;
+    }
+
+    private void ApplyState(CBaseModelEntity e, BzItem it, bool closed)
+    {
+        try
+        {
+            if (Cfg.HideMode == "teleport")
+            {
+                var pos = closed ? ToVector(it.Pos) : new Vector(it.Pos[0], it.Pos[1], ParkingZ);
+                e.Teleport(pos, ToQAngle(it.Ang), new Vector(0, 0, 0));
+                return;
+            }
+            e.AcceptInput(closed ? "TurnOn" : "TurnOff");
+            e.AcceptInput(closed ? "EnableCollision" : "DisableCollision");
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning("State switch of {Model} failed: {Error}", it.Model, ex.Message);
+        }
+    }
+
+    // Counters of the last ApplyRound (log only).
+    private int _spawnedCount, _reusedCount;
+
+    private bool SpawnItem(BzItem it)
     {
         if (it.Entity != null && it.Entity.IsValid) return true;
 
         var prop = SpawnProp(it.Model, ToVector(it.Pos), ToQAngle(it.Ang), it.Alpha, Color.White, solid: true,
             name: NamePrefix + it.Quota, glow: null);
         it.Entity = prop;
+        it.Closed = prop != null;
         return prop != null;
     }
 
@@ -27,13 +81,39 @@ public partial class BlockingZonesPlugin
     {
         var e = it.Entity;
         it.Entity = null;
+        it.Closed = false;
         if (e != null && e.IsValid) e.AcceptInput("Kill");
     }
 
-    // Props of the previous round go first, then the new ones are spawned.
+    // Plugin unload / delete all: the props go away for real.
     internal void KillSpawned()
     {
         foreach (var it in _items) KillItem(it);
+    }
+
+    // Props left by an earlier instance of the plugin (hot reload after a crash, unload that did not run).
+    private void RemoveOrphanProps()
+    {
+        int n = 0;
+        try
+        {
+            foreach (string cls in new[] { "prop_dynamic", "prop_dynamic_override" })
+            {
+                foreach (var e in Utilities.FindAllEntitiesByDesignerName<CBaseModelEntity>(cls).ToList())
+                {
+                    if (!e.IsValid || e.Entity == null) continue;
+                    string name = e.Entity.Name ?? "";
+                    if (!name.StartsWith(NamePrefix, StringComparison.Ordinal)) continue;
+                    e.AcceptInput("Kill");
+                    n++;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning("Orphan prop cleanup failed: {Error}", ex.Message);
+        }
+        if (n > 0) Logger.LogInformation("Removed {Count} props of an earlier plugin instance", n);
     }
 
     // Spawn the way that is known to work in CS2 (BlockerPasses): prop_dynamic_override, SOLID_VPHYSICS,
@@ -120,8 +200,10 @@ public partial class BlockingZonesPlugin
 
     internal void ApplyTransform(BzItem it)
     {
-        if (it.Entity != null && it.Entity.IsValid)
-            it.Entity.Teleport(ToVector(it.Pos), ToQAngle(it.Ang), new Vector(0, 0, 0));
+        if (it.Entity == null || !it.Entity.IsValid) return;
+        // an open prop of HideMode "teleport" stays parked under the map
+        var pos = !it.Closed && Cfg.HideMode == "teleport" ? new Vector(it.Pos[0], it.Pos[1], ParkingZ) : ToVector(it.Pos);
+        it.Entity.Teleport(pos, ToQAngle(it.Ang), new Vector(0, 0, 0));
     }
 
     internal void ApplyQuotaName(BzItem it)

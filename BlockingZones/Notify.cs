@@ -7,22 +7,30 @@ namespace BlockingZones;
 // The CS:GO HUD mode (ShowHudText) has no CS2 counterpart; the banner replaces it.
 public partial class BlockingZonesPlugin
 {
-    private void Announce(int minPlayers, int alive, int count)
+    // rotation: the group the rotation closed this round, "" = no rotation notice (no rotation, or the same
+    // group as last round). Chat: the usual line + "closed this round: plant B". Banner: the rotation line
+    // replaces the "passages open at N players" text.
+    private void Announce(int minPlayers, int players, int count, string rotation)
     {
+        if (_hideActive || _openMode != OpenMode.None) rotation = "";
         int mode = Cfg.MessageMode;
         if (mode == 0) return;
         bool chat = mode is 1 or 3;
         bool banner = mode is 2 or 3;
 
-        (string, object)[] args = { ("MINPLAYERS", minPlayers), ("PLAYERS", alive), ("COUNT", count),
-            ("MISSING", Math.Max(0, minPlayers - alive)) };
-        int level = minPlayers <= 0 ? 10 : Math.Clamp((int)Math.Round(alive * 10.0 / minPlayers), 0, 10);
+        int level = minPlayers <= 0 ? 10 : Math.Clamp((int)Math.Round(players * 10.0 / minPlayers), 0, 10);
 
         foreach (var p in Utilities.GetPlayers())
         {
             if (p == null || !p.IsValid || p.IsBot || p.IsHLTV) continue;
-            if (chat) Chat(p, T(p, "notify.chat", args));
-            if (banner) ShowNotice(p, args, level);
+            (string, object)[] args = { ("MINPLAYERS", minPlayers), ("PLAYERS", players), ("COUNT", count),
+                ("MISSING", Math.Max(0, minPlayers - players)), ("GROUP", rotation == "" ? "" : GroupName(p, rotation)) };
+            if (chat)
+            {
+                Chat(p, T(p, "notify.chat", args));
+                if (rotation != "") Chat(p, T(p, "notify.rotation", args));
+            }
+            if (banner) ShowNotice(p, args, level, rotation != "");
         }
     }
 
@@ -35,7 +43,7 @@ public partial class BlockingZonesPlugin
     //   +0.45 s      .t-run                 -> bar drains to empty in N s
     //   +0.45 s + N  remove .n-show         -> fade out 0.4 s (the bar is empty by then)
     // A newer banner (token) cancels the steps of the older one.
-    private void ShowNotice(CCSPlayerController p, (string, object)[] args, int level)
+    private void ShowNotice(CCSPlayerController p, (string, object)[] args, int level, bool rotation)
     {
         if (p.Slot is < 0 or >= 64 || !EnsureLayout()) return;
 
@@ -43,7 +51,7 @@ public partial class BlockingZonesPlugin
         const string fill = "bz-n-timer-fill";
 
         SetVar(p, "bz-n-title", "ntitle", StripColors(T(p, "notify.title", args)));
-        SetVar(p, "bz-n-text", "ntext", StripColors(T(p, "notify.text", args)));
+        SetVar(p, "bz-n-text", "ntext", StripColors(T(p, rotation ? "notify.rotation_text" : "notify.text", args)));
         SetVar(p, "bz-n-alive", "nalive", StripColors(T(p, "notify.alive", args)));
         SetVar(p, "bz-n-need", "nneed", StripColors(T(p, "notify.need", args)));
         SetOnly(p, "bz-n-ladder", "lv-" + level, "lv-");

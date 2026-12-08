@@ -16,15 +16,17 @@ internal static class Templates
         string L(List<string> v) => JsonSerializer.Serialize(v);
         string S(List<float> v) => "[ " + string.Join(", ", v.Select(F)) + " ]";
         var p = c.Preview;
+        var o = c.Open;
 
         return $$"""
         // BlockingZones — настройки. Комментарии // и /* */ можно оставлять.
         // Перечитать без перезагрузки плагина: css_bz_reload. Меню: css_bz (только цифры 1-9, 0)
         {
-          // Квота для НОВЫХ предметов: предмет стоит, пока живых игроков T+CT меньше квоты. 2..64
+          // Квота для НОВЫХ предметов: предмет закрыт, пока игроков в T+CT меньше квоты. 2..64.
+          // Игроки считаются в конце раунда, решение применяется в начале следующего (видно уже во freeze time)
           "Players": {{c.Players}},
 
-          // Уведомление, когда появился хотя бы один предмет:
+          // Уведомление, когда закрыт хотя бы один предмет (и «в этом раунде закрыт: плент B» при смене группы ротации):
           // 0 — выключено, 1 — только чат, 2 — только Panorama (баннер bz), 3 — чат + Panorama
           "MessageMode": {{c.MessageMode}},
 
@@ -43,6 +45,11 @@ internal static class Templates
           // Кроме m_nRenderMode + m_clrRender слать input "Alpha". false — если в консоли ошибки про Alpha
           "UseAlphaInput": {{B(c.UseAlphaInput)}},
 
+          // Как убрать «открытый» предмет (сам проп остаётся, ничего не удаляется и не создаётся):
+          // "input"    — входы prop_dynamic: TurnOff + DisableCollision / TurnOn + EnableCollision
+          // "teleport" — проп уводится под карту и обратно (запасной вариант, если входы ведут себя странно)
+          "HideMode": {{JsonSerializer.Serialize(c.HideMode)}},
+
           // Скомпилированная панорама плагина в клиентском аддоне (Content-addonmanager -> build-addon.cmd)
           "LayoutPath": {{JsonSerializer.Serialize(c.LayoutPath)}},
 
@@ -59,7 +66,16 @@ internal static class Templates
           // Поворот — в градусах, до 180 (например [ 90, 45, 15, 1 ])
           "RotateSteps": {{S(c.RotateSteps)}},
 
-          // Предпросмотр установки (призрак за прицелом). Управление только цифрами:
+          // Голосование игроков за открытие карты (!open или /open), без таймера и cooldown.
+           "Open": {
+             "Command": {{JsonSerializer.Serialize(o.Command)}},
+             "MinPlayers": {{o.MinPlayers}},
+             "CountBots": {{B(o.CountBots)}},
+             "VotePercent": {{o.VotePercent}},
+             "MouseMenu": {{B(o.MouseMenu)}}
+           },
+
+           // Предпросмотр установки (призрак за прицелом). Управление только цифрами:
           // 1 — поставить, 2 / 3 / 4 — повернуть X / Y / Z, 5 — сбросить углы, 0 — отмена
           "Preview": {
             "Interval": {{F(p.Interval)}},        // секунд между обновлениями призрака, 0.02..0.5
@@ -67,7 +83,8 @@ internal static class Templates
             "Color": [ {{p.Color[0]}}, {{p.Color[1]}}, {{p.Color[2]}} ], // оттенок призрака R, G, B
             "Glow": {{B(p.Glow)}},             // обводка призрака
             "HideFromOthers": {{B(p.HideFromOthers)}},   // призрак видит только тот, кто ставит
-            "ReopenMenu": {{B(p.ReopenMenu)}},       // после 1 / 0 снова открыть список моделей
+            "ReopenMenu": {{B(p.ReopenMenu)}},       // после 0 снова открыть список моделей
+             "OpenSettingsAfterPlace": {{B(p.OpenSettingsAfterPlace)}}, // после 1 открыть настройки
             "RotateStep": {{F(p.RotateStep)}}          // градусов на одно нажатие 2 / 3 / 4
           }
         }

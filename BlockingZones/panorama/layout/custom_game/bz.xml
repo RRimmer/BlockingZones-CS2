@@ -157,5 +157,69 @@
 			</Panel>
 			<Panel class="bz-n-timer" hittest="false"><Panel id="bz-n-timer-fill" class="bz-n-timer-fill" hittest="false" /></Panel>
 		</Panel>
+		<Panel id="bz-open-vote" class="bz-menu bz-hidden" hittest="false">
+			<Panel class="bz-head" hittest="false">
+				<Panel class="bz-logo" hittest="false"><Label class="bz-logo-t stratum-bold-tf" text="BZ" /></Panel>
+				<Panel class="bz-head-text" hittest="false">
+					<Label id="bz-open-vote-title" class="bz-title stratum-bold-tf" text="{s:vote_title}" />
+					<Label id="bz-open-vote-info" class="bz-sub stratum-medium-tf" text="{s:vote_info}" />
+				</Panel>
+			</Panel>
+			<Panel class="bz-rows" hittest="false">
+				<Button id="bz-open-vote-0" class="bz-row bz-vote-action bz-hidden">
+					<Panel class="bz-key" hittest="false"><Panel class="bz-vote-mark" hittest="false" /></Panel>
+					<Label id="bz-open-vote-0-t" class="bz-row-t stratum-medium-tf" text="{s:vote_label}" hittest="false" />
+					<Label id="bz-open-vote-0-n" class="bz-row-n stratum-bold-tf" text="{s:vote_count}" hittest="false" />
+				</Button>
+				<Button id="bz-open-vote-1" class="bz-row bz-vote-action bz-hidden">
+					<Panel class="bz-key" hittest="false"><Panel class="bz-vote-mark" hittest="false" /></Panel>
+					<Label id="bz-open-vote-1-t" class="bz-row-t stratum-medium-tf" text="{s:vote_label}" hittest="false" />
+					<Label id="bz-open-vote-1-n" class="bz-row-n stratum-bold-tf" text="{s:vote_count}" hittest="false" />
+				</Button>
+				<Button id="bz-open-vote-2" class="bz-row bz-vote-action bz-hidden">
+					<Panel class="bz-key" hittest="false"><Panel class="bz-vote-mark" hittest="false" /></Panel>
+					<Label id="bz-open-vote-2-t" class="bz-row-t stratum-medium-tf" text="{s:vote_label}" hittest="false" />
+					<Label id="bz-open-vote-2-n" class="bz-row-n stratum-bold-tf" text="{s:vote_count}" hittest="false" />
+				</Button>
+				<Button id="bz-open-vote-3" class="bz-row bz-vote-action bz-hidden">
+					<Panel class="bz-key" hittest="false"><Panel class="bz-vote-mark" hittest="false" /></Panel>
+					<Label id="bz-open-vote-3-t" class="bz-row-t stratum-medium-tf" text="{s:vote_label}" hittest="false" />
+					<Label id="bz-open-vote-3-n" class="bz-row-n stratum-bold-tf" text="{s:vote_count}" hittest="false" />
+				</Button>
+				<Button id="bz-open-vote-4" class="bz-row bz-vote-action bz-hidden">
+					<Panel class="bz-key" hittest="false"><Panel class="bz-vote-mark" hittest="false" /></Panel>
+					<Label id="bz-open-vote-4-t" class="bz-row-t stratum-medium-tf" text="{s:vote_label}" hittest="false" />
+					<Label id="bz-open-vote-4-n" class="bz-row-n stratum-bold-tf" text="{s:vote_count}" hittest="false" />
+				</Button>
+				<Button id="bz-open-vote-5" class="bz-row bz-vote-action bz-hidden">
+					<Panel class="bz-key" hittest="false"><Panel class="bz-vote-mark" hittest="false" /></Panel>
+					<Label id="bz-open-vote-5-t" class="bz-row-t stratum-medium-tf" text="{s:vote_label}" hittest="false" />
+					<Label id="bz-open-vote-5-n" class="bz-row-n stratum-bold-tf" text="{s:vote_count}" hittest="false" />
+				</Button>
+				<Button id="bz-open-vote-6" class="bz-row bz-vote-action bz-hidden">
+					<Panel class="bz-key" hittest="false"><Panel class="bz-vote-mark" hittest="false" /></Panel>
+					<Label id="bz-open-vote-6-t" class="bz-row-t stratum-medium-tf" text="{s:vote_label}" hittest="false" />
+					<Label id="bz-open-vote-6-n" class="bz-row-n stratum-bold-tf" text="{s:vote_count}" hittest="false" />
+				</Button>
+				<Button id="bz-open-vote-7" class="bz-row bz-vote-action bz-hidden">
+					<Panel class="bz-key" hittest="false"><Panel class="bz-vote-mark" hittest="false" /></Panel>
+					<Label id="bz-open-vote-7-t" class="bz-row-t stratum-medium-tf" text="{s:vote_label}" hittest="false" />
+					<Label id="bz-open-vote-7-n" class="bz-row-n stratum-bold-tf" text="{s:vote_count}" hittest="false" />
+				</Button>
+				<Button id="bz-open-vote-8" class="bz-row bz-vote-action bz-hidden">
+					<Panel class="bz-key" hittest="false"><Panel class="bz-vote-mark" hittest="false" /></Panel>
+					<Label id="bz-open-vote-8-t" class="bz-row-t stratum-medium-tf" text="{s:vote_label}" hittest="false" />
+					<Label id="bz-open-vote-8-n" class="bz-row-n stratum-bold-tf" text="{s:vote_count}" hittest="false" />
+				</Button>
+				<Panel class="bz-sep" hittest="false" />
+				<Panel class="bz-nav" hittest="false">
+					<Button id="bz-open-vote-close" class="bz-nav-cell bz-vote-action">
+						<Panel class="bz-key bz-key-nav" hittest="false"><Label class="bz-key-t stratum-bold-tf" text="×" hittest="false" /></Panel>
+						<Label id="bz-open-vote-close-t" class="bz-nav-t stratum-medium-tf" text="{s:vote_close}" hittest="false" />
+					</Button>
+				</Panel>
+			</Panel>
+			<Panel class="bz-foot" hittest="false"><Label id="bz-open-vote-hint" class="bz-status stratum-medium-tf" text="{s:vote_hint}" hittest="false" /></Panel>
+		</Panel>
 	</Panel>
 </root>

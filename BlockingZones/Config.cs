@@ -8,11 +8,11 @@ namespace BlockingZones;
 // configs/plugins/BlockingZones/config.jsonc (analog of the CS:GO ConVars).
 public sealed class BzConfig
 {
-    // Default quota for NEW items (2..64). An item is spawned while alive players < its quota.
+    // Default quota for NEW items (2..64). An item is closed while players in T + CT < its quota.
     public int Players { get; set; } = 10;
 
     // 0 off, 1 chat, 2 Panorama banner (bz layout), 3 chat + Panorama.
-    public int MessageMode { get; set; } = 1;
+    public int MessageMode { get; set; } = 3;
 
     // false: no player counting, every item is spawned every round; Players and MessageMode are inactive.
     public bool UsePlayers { get; set; } = true;
@@ -29,6 +29,11 @@ public sealed class BzConfig
     // Besides m_nRenderMode + m_clrRender also fire the entity input "Alpha".
     public bool UseAlphaInput { get; set; } = true;
 
+    // How an "open" item is taken off the map (the prop itself stays, nothing is deleted or created):
+    //   "input"    - inputs of prop_dynamic: TurnOff + DisableCollision / TurnOn + EnableCollision
+    //   "teleport" - the prop is moved under the map and back (fallback if the inputs misbehave)
+    public string HideMode { get; set; } = "input";
+
     // Compiled panorama of the plugin in the client addon (Content-addonmanager -> build-addon.cmd).
     public string LayoutPath { get; set; } = "panorama/layout/custom_game/bz.vxml_c";
 
@@ -39,10 +44,11 @@ public sealed class BzConfig
     public List<string> WorkshopContentDirs { get; set; } = new();
 
     // Steps of the item settings, cycled with key 7; the first one is used when the screen opens.
-    public List<float> MoveSteps { get; set; } = new() { 10, 50, 1 };   // units (1 ≈ 2.54 cm)
-    public List<float> RotateSteps { get; set; } = new() { 50, 10, 1 }; // degrees
+    public List<float> MoveSteps { get; set; } = new() { 10, 45, 1 };   // units (1 ≈ 2.54 cm)
+    public List<float> RotateSteps { get; set; } = new() { 45, 10, 1 }; // degrees
 
     public PreviewConfig Preview { get; set; } = new();
+    public OpenConfig Open { get; set; } = new();
 
     private static List<float> CleanSteps(List<float>? steps, float max, List<float> fallback)
     {
@@ -56,13 +62,33 @@ public sealed class BzConfig
         MessageMode = Math.Clamp(MessageMode, 0, 3);
         DefaultAlpha = Math.Clamp(DefaultAlpha, 0, 255);
         AdminFlag ??= "@css/root";
+        HideMode = (HideMode ?? "").Trim().ToLowerInvariant() == "teleport" ? "teleport" : "input";
         if (string.IsNullOrWhiteSpace(LayoutPath)) LayoutPath = "panorama/layout/custom_game/bz.vxml_c";
         NoticeSeconds = Math.Clamp(NoticeSeconds, 2f, 30f);
         WorkshopContentDirs ??= new List<string>();
-        MoveSteps = CleanSteps(MoveSteps, 1000f, new List<float> { 10, 50, 1 });
-        RotateSteps = CleanSteps(RotateSteps, 180f, new List<float> { 50, 10, 1 });
+        MoveSteps = CleanSteps(MoveSteps, 1000f, new List<float> { 10, 45, 1 });
+        RotateSteps = CleanSteps(RotateSteps, 180f, new List<float> { 45, 10, 1 });
         Preview ??= new PreviewConfig();
         Preview.Normalize();
+        Open ??= new OpenConfig();
+        Open.Normalize();
+    }
+}
+
+public sealed class OpenConfig
+{
+    public string Command { get; set; } = "open";
+    public int MinPlayers { get; set; } = 4;
+    public bool CountBots { get; set; }
+    public int VotePercent { get; set; } = 66;
+    public bool MouseMenu { get; set; } = true;
+
+    public void Normalize()
+    {
+        Command = (Command ?? "").Trim().TrimStart('!', '/').ToLowerInvariant();
+        if (Command.Length > 20 || Command.Any(c => c is not (>= 'a' and <= 'z' or >= '0' and <= '9' or '_'))) Command = "open";
+        MinPlayers = Math.Clamp(MinPlayers, 2, 64);
+        VotePercent = Math.Clamp(VotePercent, 1, 100);
     }
 }
 
@@ -81,7 +107,10 @@ public sealed class PreviewConfig
     // Only the admin who places the item sees the ghost (CheckTransmit).
     public bool HideFromOthers { get; set; } = true;
 
-    // After 1 (place) / 0 (cancel) open the model list again.
+    // After 1 (place) open the settings screen; 0 (cancel) follows ReopenMenu.
+    public bool OpenSettingsAfterPlace { get; set; } = true;
+
+    // After 0 (cancel) open the model list again.
     public bool ReopenMenu { get; set; } = true;
 
     // Degrees per rotation key (2 / 3 / 4).
@@ -125,8 +154,18 @@ public sealed class BzItem
     public int Alpha { get; set; } = 255;
     public int Quota { get; set; } = 10;
 
-    // Prop of the current round (null when not spawned).
+    // Quota type (group) A..H or "" (no type: closed every round until the quota is reached).
+    // Items with the same letter form a group; one unlocked group per round is closed by the rotation.
+    public string QuotaType { get; set; } = "";
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool QuotaInfinite { get; set; }
+
+    // The prop (null when it was never spawned or the engine removed it).
     [JsonIgnore] public CBaseModelEntity? Entity { get; set; }
+
+    // State of the prop: true = closed (drawn, solid), false = open (hidden, no collision).
+    [JsonIgnore] public bool Closed { get; set; }
 
     public void Normalize()
     {
@@ -135,6 +174,20 @@ public sealed class BzItem
         Alpha = Math.Clamp(Alpha, 0, 255);
         Quota = Math.Clamp(Quota, 2, 64);
         Model ??= "";
+        QuotaType = QuotaTypes.Normalize(QuotaType);
+    }
+}
+
+// Letters of the quota types (groups).
+internal static class QuotaTypes
+{
+    public static readonly string[] All = { "A", "B", "C", "D", "E", "F", "G", "H" };
+
+    // "b" -> "B"; anything that is not one letter A..H -> "" (no type).
+    public static string Normalize(string? type)
+    {
+        string t = (type ?? "").Trim().ToUpperInvariant();
+        return t.Length == 1 && t[0] is >= 'A' and <= 'H' ? t : "";
     }
 }
 
@@ -142,6 +195,12 @@ public sealed class MapFile
 {
     public string Map { get; set; } = "";
     public string WorkshopId { get; set; } = "";
+
+    // Groups locked against the rotation: { "C": true } = group C is closed every round (until the quota).
+    // Missing (old files) = every group takes part in the rotation.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<string, bool>? TypeLocks { get; set; }
+
     public List<BzItem> Items { get; set; } = new();
 }
 

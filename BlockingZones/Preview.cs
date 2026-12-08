@@ -44,20 +44,25 @@ public partial class BlockingZonesPlugin
         ShowRoot(player, RootPrev, true);
     }
 
-    // backToMenu: return to the model list (ReopenMenu) or close everything.
-    internal void StopPreview(int slot, bool backToMenu)
+    private bool StopPreviewGhost(int slot)
     {
-        if (!_previews.Remove(slot, out var pv)) return;
-
-        if (pv.Ghost != null && pv.Ghost.IsValid) pv.Ghost.AcceptInput("Kill");
+        if (!_previews.Remove(slot, out var pv)) return false;
+        if (pv.Ghost is { IsValid: true }) pv.Ghost.AcceptInput("Kill");
         pv.Ghost = null;
 
         var player = Utilities.GetPlayerFromSlot(slot);
-        if (player == null || !player.IsValid) return;
-        ShowRoot(player, RootPrev, false);
+        if (player is { IsValid: true }) ShowRoot(player, RootPrev, false);
+        return true;
+    }
 
+    // backToMenu: return to the model list (ReopenMenu) or close everything.
+    internal void StopPreview(int slot, bool backToMenu)
+    {
+        if (!StopPreviewGhost(slot)) return;
+        var player = Utilities.GetPlayerFromSlot(slot);
+        if (player is not { IsValid: true }) return;
         if (backToMenu && Cfg.Preview.ReopenMenu && _views[slot] != null) Render(player);
-        else if (!backToMenu || !Cfg.Preview.ReopenMenu) CloseViewSilently(slot, player);
+        else CloseViewSilently(slot, player);
     }
 
     private void CloseViewSilently(int slot, CCSPlayerController player)
@@ -214,12 +219,21 @@ public partial class BlockingZonesPlugin
         // From the next round on it follows the quota like every other item.
         bool spawned = SpawnItem(item);
 
-        StopPreview(player.Slot, true);
-        if (_views[player.Slot] == null) return;
-        Status(player, spawned
+        string status = spawned
             ? T(player, "msg.created", ("NAME", pv.Name), ("QUOTA", item.Quota), ("INDEX", _items.Count))
-            : T(player, "msg.spawn_failed", ("NAME", pv.Name)), spawned ? 1 : 2);
-        Render(player);
+            : T(player, "msg.spawn_failed", ("NAME", pv.Name));
+        int kind = spawned ? 1 : 2;
+        if (Cfg.Preview.OpenSettingsAfterPlace)
+        {
+            StopPreviewGhost(player.Slot);
+            _editTarget[player.Slot] = item;
+            OpenView(player, Screen.Settings, status: status, kind: kind);
+        }
+        else
+        {
+            Status(player, status, kind);
+            StopPreview(player.Slot, true);
+        }
     }
 
     // ---------------- Visibility ----------------

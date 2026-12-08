@@ -24,7 +24,7 @@ namespace BlockingZones;
 public partial class BlockingZonesPlugin : BasePlugin
 {
     public override string ModuleName => "BlockingZones";
-    public override string ModuleVersion => "0.1.5";
+    public override string ModuleVersion => "0.3.0";
     public override string ModuleAuthor => "Rimmer";
     public override string ModuleDescription => "Blocks parts of the map with props while there are not enough alive players";
 
@@ -37,13 +37,12 @@ public partial class BlockingZonesPlugin : BasePlugin
     private Timer? _previewTimer;
     private float _previewInterval;
 
-    // Round state: props are spawned once per round (freeze end, or the fallback timer).
     private int _roundToken;
-    private bool _spawnedThisRound;
 
     public override void Load(bool hotReload)
     {
         LoadConfig();
+        RegisterOpenVote();
         LoadCatalog();
 
         RegisterListener<Listeners.OnServerPrecacheResources>(OnPrecache);
@@ -53,32 +52,49 @@ public partial class BlockingZonesPlugin : BasePlugin
         RegisterListener<Listeners.CheckTransmit>(OnCheckTransmit);
 
         RegisterEventHandler<EventRoundStart>(OnRoundStart);
-        RegisterEventHandler<EventRoundFreezeEnd>(OnRoundFreezeEnd);
+        RegisterEventHandler<EventRoundEnd>(OnRoundEnd);
         RegisterEventHandler<EventPlayerDeath>(OnPlayerDeath);
         RegisterEventHandler<EventPlayerConnectFull>(OnPlayerConnectFull);
 
         RestartPreviewTimer();
 
-        if (hotReload)
+        // css_plugins load passes hotReload=false even when a map is already running.
+        var mapName = Server.MapName;
+        if (!string.IsNullOrWhiteSpace(mapName) && (hotReload || GetGameRules() != null))
         {
+            ResetOpenVote();
             RemoveOrphanLayouts();
-            AddTimer(0.5f, () => EnsureLayout());
-            LoadMap(Server.MapName);
-            Logger.LogInformation("Hot reload: items of {Map} loaded, they appear next round. New models need a map change (precache)", _mapName);
+            RemoveOrphanProps();
+            LoadMap(mapName);
+            int token = _roundToken;
+            AddTimer(0.5f, () =>
+            {
+                if (token != _roundToken) return; // OnMapStart or OnRoundStart already took over.
+                EnsureLayout();
+                ApplyRound(CountTeamPlayers(), announce: false);
+            }, TimerFlags.STOP_ON_MAPCHANGE);
         }
     }
 
     public override void OnAllPluginsLoaded(bool hotReload)
     {
         AttachMenu();
+        RegisterOpenVotePainter();
     }
 
+    // Everything the plugin created goes: ghosts, props, the layout. Timers made with AddTimer are killed
+    // by CounterStrikeSharp with the plugin; the round token makes any pending one a no-op anyway.
     public override void Unload(bool hotReload)
     {
+        ResetOpenVote();
+        _roundToken++;
         foreach (int slot in _previews.Keys.ToList()) StopPreview(slot, false);
         KillSpawned();
         _previewTimer?.Kill();
+        _previewTimer = null;
         try { UnhookKeys(); } catch { /* older core */ }
+        try { _paintRegistry?.Remove(this); } catch { }
+        _paintRegistry = null;
         KillLayout();
     }
 
@@ -205,11 +221,11 @@ public partial class BlockingZonesPlugin : BasePlugin
         _previews.Clear();
         _editTarget.Clear();
         Array.Clear(_views);
+        ResetOpenVote();
         ForgetLayout();
         AddTimer(1.0f, () => EnsureLayout());
         _roundToken++;
-        _spawnedThisRound = false;
-        LoadMap(mapName);
+        LoadMap(mapName); // also resets the rotation
     }
 
     private void OnMapEnd()
@@ -218,7 +234,13 @@ public partial class BlockingZonesPlugin : BasePlugin
             Logger.LogWarning("Map {Map} ends with unsaved BlockingZones changes: they are lost (use \"Save\" in css_bz)", _mapName);
 
         // Entities die with the map: forget the references.
-        foreach (var it in _items) it.Entity = null;
+        foreach (var it in _items)
+        {
+            it.Entity = null;
+            it.Closed = false;
+        }
+        ResetRoundState();
+        ResetOpenVote();
         _previews.Clear();
         _editTarget.Clear();
         Array.Clear(_views);
@@ -231,6 +253,7 @@ public partial class BlockingZonesPlugin : BasePlugin
         if (_previews.Remove(slot, out var pv) && pv.Ghost != null && pv.Ghost.IsValid) pv.Ghost.AcceptInput("Kill");
         _views[slot] = null;
         _editTarget.Remove(slot);
+        OnOpenVoteDisconnect(slot);
     }
 
     // The slot may carry the previous occupant's per-player HUD state: write the authored state.
@@ -241,42 +264,13 @@ public partial class BlockingZonesPlugin : BasePlugin
         {
             if (player == null || !player.IsValid || player.IsBot) return;
             if (EnsureLayout()) ResetPlayerHud(player);
+            OnOpenVotePlayerChanged(player);
         });
         return HookResult.Continue;
     }
 
     // ---------------- Round ----------------
-    // round_freeze_end is the moment the CS:GO plugin used: everybody who plays this round has spawned,
-    // so "alive T + CT" is final. In CS2 the event is raised as well (also with mp_freezetime 0).
-    // Fallback: round_start arms a timer for mp_freezetime + 1 s; if freeze_end did not come by then
-    // (custom game modes, plugins that skip it), the props are spawned from there. A round token and
-    // the "spawned" flag make sure it happens exactly once per round.
-
-    private HookResult OnRoundStart(EventRoundStart @event, GameEventInfo info)
-    {
-        _roundToken++;
-        _spawnedThisRound = false;
-        KillSpawned();
-        // A round restart can delete the layout entity: have it back (and redraw open menus).
-        AddTimer(0.3f, () => EnsureLayout());
-
-        int token = _roundToken;
-        float delay = GetFreezeTime() + 1.0f;
-        AddTimer(delay, () =>
-        {
-            if (token != _roundToken || _spawnedThisRound) return;
-            Logger.LogDebug("round_freeze_end did not come within {Delay}s: spawning from the fallback timer", delay);
-            SpawnRound();
-        }, TimerFlags.STOP_ON_MAPCHANGE);
-
-        return HookResult.Continue;
-    }
-
-    private HookResult OnRoundFreezeEnd(EventRoundFreezeEnd @event, GameEventInfo info)
-    {
-        if (!_spawnedThisRound) SpawnRound();
-        return HookResult.Continue;
-    }
+    // Rounds.cs: the props are put into place on round_start (before the freeze time ends).
 
     private HookResult OnPlayerDeath(EventPlayerDeath @event, GameEventInfo info)
     {
@@ -284,51 +278,6 @@ public partial class BlockingZonesPlugin : BasePlugin
         if (player != null && player.IsValid && _previews.ContainsKey(player.Slot))
             StopPreview(player.Slot, false);
         return HookResult.Continue;
-    }
-
-    private void SpawnRound()
-    {
-        _spawnedThisRound = true;
-        KillSpawned();
-
-        if (IsWarmup()) return;
-        if (_items.Count == 0) return;
-
-        int alive = Cfg.UsePlayers ? CountAlivePlayers() : 0;
-        int spawned = 0, maxQuota = 0;
-
-        foreach (var it in _items)
-        {
-            if (Cfg.UsePlayers && it.Quota <= alive) continue;
-            if (SpawnItem(it))
-            {
-                spawned++;
-                maxQuota = Math.Max(maxQuota, it.Quota);
-            }
-        }
-
-        Logger.LogInformation("Round: alive {Alive}, items {Spawned}/{Total} spawned (UsePlayers {Use})",
-            alive, spawned, _items.Count, Cfg.UsePlayers);
-
-        if (spawned > 0 && Cfg.UsePlayers) Announce(maxQuota, alive, spawned);
-    }
-
-    // Only ALIVE players of T and CT (as the CS:GO plugin: IsPlayerAlive + team 2/3).
-    private int CountAlivePlayers()
-    {
-        int count = 0;
-        foreach (var p in Utilities.GetPlayers())
-        {
-            if (p == null || !p.IsValid || p.IsHLTV) continue;
-            if (p.IsBot && !Cfg.CountBots) continue;
-            if (p.Team != CsTeam.Terrorist && p.Team != CsTeam.CounterTerrorist) continue;
-            if (!p.PlayerPawn.IsValid) continue;
-            var pawn = p.PlayerPawn.Value;
-            if (pawn == null || !pawn.IsValid) continue;
-            if (pawn.LifeState != (byte)LifeState_t.LIFE_ALIVE) continue;
-            count++;
-        }
-        return count;
     }
 
     // GameRules_GetProp("m_bWarmupPeriod") of the CS:GO plugin = CCSGameRules.m_bWarmupPeriod via cs_gamerules.
@@ -347,21 +296,6 @@ public partial class BlockingZonesPlugin : BasePlugin
         catch
         {
             return null;
-        }
-    }
-
-    private static float GetFreezeTime()
-    {
-        try
-        {
-            var cv = ConVar.Find("mp_freezetime");
-            if (cv == null) return 15f;
-            try { return Math.Max(0, cv.GetPrimitiveValue<int>()); }
-            catch { return Math.Max(0f, cv.GetPrimitiveValue<float>()); }
-        }
-        catch
-        {
-            return 15f;
         }
     }
 
