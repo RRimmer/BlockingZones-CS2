@@ -1,4 +1,4 @@
-# BlockingZones 0.3.0 — install
+# BlockingZones 0.4.0 — install
 
 ## EN
 
@@ -19,8 +19,7 @@ Build `BlockingZones.sln` in Release mode. Under `game/csgo/`, install the follo
 
 ### Client addon
 
-Run `tools/build-addon.cmd`: it asks for the addon name, copies `BlockingZones/panorama` into it and compiles `bz.xml` and `bz.css`.
-Update the addon in the Workshop; players reconnect. Without the addon a player just sees no panel — the plugin still works.
+Run `tools/build-addon.cmd` with CS2 Workshop Tools installed. Select your addon to compile the Panorama panel and all six models. Publish the addon update, mount it on the server and update the DLL and both language files. Restart the server and reconnect after Workshop finishes downloading. Keep your configs and saved layouts.
 
 ### Map layouts
 
@@ -46,8 +45,7 @@ To start with an example, copy the file for your map from `templates/maps/` into
 
 ### Клиентский аддон
 
-Запусти `tools/build-addon.cmd`: спросит имя аддона, скопирует в него `BlockingZones/panorama` и скомпилирует `bz.xml` и `bz.css`.
-Обнови аддон в Workshop, игроки перезаходят. Без аддона игрок просто не видит панель — плагин работает.
+Запустите `tools/build-addon.cmd` с установленными CS2 Workshop Tools. Выберите аддон для сборки панели Panorama и всех шести моделей. Опубликуйте обновление аддона, подключите его на сервере и обновите DLL и оба языковых файла. Дождитесь загрузки из Workshop, перезапустите сервер и переподключитесь. Сохраните свои конфиги и раскладки карт.
 
 ### Раскладки карт
 

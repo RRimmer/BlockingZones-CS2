@@ -197,6 +197,7 @@ public partial class BlockingZonesPlugin
 
     internal string ModelName(CCSPlayerController? player, string model)
     {
+        if (FindCourt(model) is { } court) return T(player, court.Label);
         var entry = _catalog.FirstOrDefault(c => c.Model.Equals(model, StringComparison.OrdinalIgnoreCase));
         return entry != null ? CatalogName(player, entry) : ShortModelName(model);
     }
@@ -380,7 +381,7 @@ public partial class BlockingZonesPlugin
     // prop_dynamic needs the model in the precache list of the map: every model of items.jsonc and of all map files.
     private void OnPrecache(ResourceManifest manifest)
     {
-        var models = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var models = new HashSet<string>(Courts.Select(c => c.Model), StringComparer.OrdinalIgnoreCase);
         foreach (var c in _catalog) models.Add(c.Model);
 
         try

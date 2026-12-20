@@ -74,6 +74,14 @@ public partial class BlockingZonesPlugin
             name: NamePrefix + it.Quota, glow: null);
         it.Entity = prop;
         it.Closed = prop != null;
+        if (prop != null && FindCourt(it.Model) is { } court)
+        {
+            Server.NextFrame(() =>
+            {
+                if (!prop.IsValid || !it.Closed || it.Entity != prop) return;
+                Logger.LogInformation("{CourtCheck}", CheckCourtCollision(it, court));
+            });
+        }
         return prop != null;
     }
 
@@ -116,16 +124,33 @@ public partial class BlockingZonesPlugin
         if (n > 0) Logger.LogInformation("Removed {Count} props of an earlier plugin instance", n);
     }
 
-    // Spawn the way that is known to work in CS2 (BlockerPasses): prop_dynamic_override, SOLID_VPHYSICS,
-    // Teleport before DispatchSpawn, SetModel on the next frame. Render and glow are applied before the
-    // spawn and once more after SetModel (with SetStateChanged, so clients get the values).
+    // Catalog props use the existing delayed SetModel path. The court supplies its model at spawn.
     internal CBaseModelEntity? SpawnProp(string model, Vector pos, QAngle ang, int alpha, Color tint, bool solid,
         string name, Color? glow)
     {
+        CBaseModelEntity? prop = null;
         try
         {
-            var prop = Utilities.CreateEntityByName<CBaseModelEntity>("prop_dynamic_override");
+            prop = Utilities.CreateEntityByName<CBaseModelEntity>("prop_dynamic_override");
             if (prop == null) return null;
+
+            // The multi-hull court must have its model when the engine constructs the physics body.
+            if (FindCourt(model) != null)
+            {
+                using var keys = new CEntityKeyValues();
+                keys.SetString("model", model);
+                keys.SetString("targetname", name);
+                keys.SetVector("origin", pos);
+                keys.SetAngle("angles", ang);
+                keys.SetInt("solid", (int)(solid ? SolidType_t.SOLID_VPHYSICS : SolidType_t.SOLID_NONE));
+                if (!solid) keys.SetInt("spawnflags", 256); // Start with collision disabled.
+                prop.DispatchSpawn(keys);
+                if (!prop.IsValid) return null;
+                prop.AcceptInput(solid ? "EnableCollision" : "DisableCollision");
+                ApplyRender(prop, alpha, tint, network: true);
+                if (glow != null) ApplyGlow(prop, glow.Value, network: true);
+                return prop;
+            }
 
             if (prop.Entity != null) prop.Entity.Name = name;
             prop.Collision.SolidType = solid ? SolidType_t.SOLID_VPHYSICS : SolidType_t.SOLID_NONE;
@@ -147,6 +172,7 @@ public partial class BlockingZonesPlugin
         }
         catch (Exception e)
         {
+            if (prop is { IsValid: true }) prop.Remove();
             Logger.LogError("Cannot spawn {Model}: {Error}", model, e.Message);
             return null;
         }

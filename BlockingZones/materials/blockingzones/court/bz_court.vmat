@@ -1,0 +1,5 @@
+Layer0
+{
+ shader "csgo_unlitgeneric.vfx"
+ TextureColor "materials/blockingzones/court/palette.png"
+}

@@ -1,0 +1,647 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc36:version{972dada4-b828-45a4-bb93-7795cf0585da} -->
+{
+ rootNode = {
+  _class = "RootNode"
+  children = [
+   { _class = "MaterialGroupList" children = [
+    { _class = "DefaultMaterialGroup" remaps = [] use_global_default = false }
+   ] },
+   { _class = "RenderMeshList" children = [
+    { _class = "RenderMeshFile" name = "court" filename = "models/blockingzones/court/bz_gallery.dmx" }
+   ] },
+   { _class = "PhysicsShapeList" children = [
+    {
+     _class = "PhysicsHullFile"
+     name = "deck_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "deck" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_end_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_end" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_rail_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_rail" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_shield_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_shield" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_lane0_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_lane0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_lane1_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_lane1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair0_0_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair0_0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair0_1_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair0_1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair0_2_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair0_2" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair0_3_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair0_3" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair1_0_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair1_0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair1_1_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair1_1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair1_2_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair1_2" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair1_3_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair1_3" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_balcony0_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_balcony0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_balcony1_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_balcony1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_pier0_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_pier0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_pier1_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_pier1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_end_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_end" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_rail_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_rail" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_shield_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_shield" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_lane0_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_lane0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_lane1_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_lane1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair0_0_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair0_0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair0_1_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair0_1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair0_2_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair0_2" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair0_3_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair0_3" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair1_0_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair1_0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair1_1_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair1_1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair1_2_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair1_2" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair1_3_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair1_3" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_balcony0_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_balcony0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_balcony1_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_balcony1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_pier0_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_pier0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_pier1_default"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "default"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_pier1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "deck_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "deck" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_end_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_end" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_rail_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_rail" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_shield_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_shield" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_lane0_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_lane0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_lane1_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_lane1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair0_0_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair0_0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair0_1_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair0_1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair0_2_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair0_2" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair0_3_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair0_3" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair1_0_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair1_0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair1_1_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair1_1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair1_2_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair1_2" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_stair1_3_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_stair1_3" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_balcony0_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_balcony0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_balcony1_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_balcony1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_pier0_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_pier0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "blue_pier1_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "blue_pier1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_end_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_end" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_rail_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_rail" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_shield_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_shield" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_lane0_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_lane0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_lane1_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_lane1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair0_0_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair0_0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair0_1_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair0_1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair0_2_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair0_2" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair0_3_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair0_3" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair1_0_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair1_0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair1_1_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair1_1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair1_2_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair1_2" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_stair1_3_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_stair1_3" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_balcony0_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_balcony0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_balcony1_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_balcony1" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_pier0_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_pier0" ] }
+    },
+    {
+     _class = "PhysicsHullFile"
+     name = "orange_pier1_clip"
+     filename = "models/blockingzones/court/bz_gallery.dmx"
+     surface_prop = "concrete"
+     collision_prop = "clip"
+     import_mode = "SingleHull"
+     import_filter = { exclude_by_default = true exception_list = [ "orange_pier1" ] }
+    },
+   ] },
+  ]
+  primary_associated_entity = "prop_dynamic_override"
+ }
+}

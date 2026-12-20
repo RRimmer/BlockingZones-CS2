@@ -10,7 +10,7 @@ public partial class BlockingZonesPlugin
 {
     private enum Screen
     {
-        Main, Categories, Create, Settings, Move, Rotate, Alpha, Quota, QuotaType, Aux,
+        Main, Maps, Categories, Create, Settings, Move, Rotate, Alpha, Quota, QuotaType, Aux,
         AllItems, BulkTypes, BulkSettings, BulkMove, BulkRotate, BulkAlpha, BulkQuota, BulkQuotaType,
         HideAll, Confirm
     }
@@ -130,6 +130,7 @@ public partial class BlockingZonesPlugin
         switch (v.Screen)
         {
             case Screen.Main: KeyMain(player, digit); break;
+            case Screen.Maps: KeyMaps(player, digit); break;
             case Screen.Categories: KeyCategories(player, v, digit); break;
             case Screen.Create: KeyCreate(player, v, digit); break;
             case Screen.Settings: KeySettings(player, digit); break;
@@ -168,6 +169,7 @@ public partial class BlockingZonesPlugin
         var m = v.Screen switch
         {
             Screen.Main => ModelMain(player),
+            Screen.Maps => ModelMaps(player),
             Screen.Categories => ModelCategories(player, v),
             Screen.Create => ModelCreate(player, v),
             Screen.Settings => ModelSettings(player),
@@ -214,13 +216,14 @@ public partial class BlockingZonesPlugin
         };
         string aim = T(p, "hud.tag.aim");
         m.Rows.Add(Row(1, T(p, "hud.main.create")));
-        m.Rows.Add(Row(2, T(p, "hud.main.delete"), aim, NoteStyle.Chip));
-        m.Rows.Add(Row(3, T(p, "hud.main.settings"), aim, NoteStyle.Chip));
-        m.Rows.Add(Row(4, T(p, "hud.main.all")));
+        m.Rows.Add(Row(2, T(p, "hud.main.maps")));
+        m.Rows.Add(Row(3, T(p, "hud.main.delete"), aim, NoteStyle.Chip));
+        m.Rows.Add(Row(4, T(p, "hud.main.settings"), aim, NoteStyle.Chip));
+        m.Rows.Add(Row(5, T(p, "hud.main.all")));
         m.Rows.Add(_dirty
-            ? Row(5, T(p, "hud.main.save"), "● " + T(p, "hud.main.unsaved"), NoteStyle.Warn)
-            : Row(5, T(p, "hud.main.save"), _items.Count.ToString()));
-        m.Rows.Add(Row(6, T(p, "hud.main.aux")));
+            ? Row(6, T(p, "hud.main.save"), "● " + T(p, "hud.main.unsaved"), NoteStyle.Warn)
+            : Row(6, T(p, "hud.main.save"), _items.Count.ToString()));
+        m.Rows.Add(Row(7, T(p, "hud.main.aux")));
         return m;
     }
 
@@ -232,11 +235,12 @@ public partial class BlockingZonesPlugin
                 if (_catalog.Count == 0) Status(p, T(p, "msg.catalog_empty"), 2);
                 else OpenCreate(p);
                 break;
-            case 2: DeleteAimed(p); break;
-            case 3: OpenSettingsByAim(p); break;
-            case 4: OpenView(p, Screen.AllItems); break;
-            case 5: SaveItems(p); break;
-            case 6: OpenView(p, Screen.Aux); break;
+            case 2: OpenView(p, Screen.Maps); break;
+            case 3: DeleteAimed(p); break;
+            case 4: OpenSettingsByAim(p); break;
+            case 5: OpenView(p, Screen.AllItems); break;
+            case 6: SaveItems(p); break;
+            case 7: OpenView(p, Screen.Aux); break;
         }
     }
 
@@ -408,7 +412,7 @@ public partial class BlockingZonesPlugin
     private (string, string, string) Card(CCSPlayerController p, BzItem it) =>
         ("#" + (_items.IndexOf(it) + 1), ModelName(p, it.Model),
             T(p, "hud.card.info", ("STATE", T(p, it.Entity is { IsValid: true } && it.Closed ? "state.spawned" : "state.hidden")),
-                ("QUOTA", it.Quota), ("TYPE", it.QuotaType == "" ? "—" : it.QuotaType), ("PERCENT", Percent(it.Alpha))));
+                ("QUOTA", it.QuotaInfinite ? "∞" : it.Quota.ToString()), ("TYPE", it.QuotaType == "" ? "—" : it.QuotaType), ("PERCENT", Percent(it.Alpha))));
 
     private string ItemLine(CCSPlayerController p, BzItem it) => "#" + (_items.IndexOf(it) + 1) + " " + ModelName(p, it.Model);
     private static int Percent(int alpha) => (int)Math.Round(alpha * 100 / 255.0);
@@ -430,7 +434,7 @@ public partial class BlockingZonesPlugin
         m.Rows.Add(Row(1, T(p, "hud.settings.move"), Position(it)));
         m.Rows.Add(Row(2, T(p, "hud.settings.rotate"), Angles(it)));
         m.Rows.Add(Row(3, T(p, "hud.settings.alpha"), Percent(it.Alpha) + "%", bar: (int)Math.Round(it.Alpha / 25.5)));
-        m.Rows.Add(Row(4, T(p, "hud.settings.quota"), it.Quota.ToString(), NoteStyle.Value));
+        m.Rows.Add(Row(4, T(p, "hud.settings.quota"), it.QuotaInfinite ? "∞" : it.Quota.ToString(), NoteStyle.Value));
         m.Rows.Add(Row(5, T(p, "hud.settings.qtype"), TypeNote(p, it), NoteStyle.Value));
         m.Rows.Add(Row(6, T(p, "hud.settings.reselect"), T(p, "hud.tag.aim"), NoteStyle.Chip));
         m.Rows.Add(Row(7, T(p, "hud.settings.delete"), danger: true));

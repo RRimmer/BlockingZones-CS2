@@ -16,6 +16,8 @@ public partial class BlockingZonesPlugin
     {
         public string Model = "";
         public string Name = "";
+        public bool IsCourt => FindCourt(Model) != null;
+        public float Distance = CourtDistance;
         public CBaseModelEntity? Ghost;
         public float RotX, RotY, RotZ;
         public Vector? Pos;
@@ -26,7 +28,10 @@ public partial class BlockingZonesPlugin
 
     private readonly Dictionary<int, PreviewState> _previews = new();
 
-    private void StartPreview(CCSPlayerController player, CatalogEntry entry)
+    private void StartPreview(CCSPlayerController player, CatalogEntry entry) =>
+        StartPreview(player, new PreviewState { Model = entry.Model, Name = CatalogName(player, entry) });
+
+    private void StartPreview(CCSPlayerController player, PreviewState pv)
     {
         if (!player.PawnIsAlive)
         {
@@ -35,7 +40,6 @@ public partial class BlockingZonesPlugin
         }
 
         StopPreview(player.Slot, false);
-        var pv = new PreviewState { Model = entry.Model, Name = CatalogName(player, entry) };
         _previews[player.Slot] = pv;
 
         ShowRoot(player, RootMenu, false);
@@ -105,16 +109,17 @@ public partial class BlockingZonesPlugin
 
     private void UpdatePreview(CCSPlayerController player, PreviewState pv)
     {
-        var hit = Aim(player, pv.Ghost);
-        if (hit == null)
+        var hit = pv.IsCourt ? null : Aim(player, pv.Ghost);
+        var pos = pv.IsCourt ? CourtPosition(player, pv.Distance) : hit?.Pos;
+        if (pos == null)
         {
             pv.OnSurface = false;
             return;
         }
 
-        var baseAng = SurfaceAngles(hit.Normal, hit.EyeYaw);
+        var baseAng = hit == null ? new QAngle(0, 0, 0) : SurfaceAngles(hit.Normal, hit.EyeYaw);
         var ang = new QAngle(NormAngle(baseAng.X + pv.RotX), NormAngle(baseAng.Y + pv.RotY), NormAngle(baseAng.Z + pv.RotZ));
-        pv.Pos = hit.Pos;
+        pv.Pos = pos;
         pv.Ang = ang;
         pv.OnSurface = true;
 
@@ -123,12 +128,12 @@ public partial class BlockingZonesPlugin
             // Not there yet, or removed by the round restart: (re)create it.
             var c = Cfg.Preview.Color;
             var tint = Color.FromArgb(255, c[0], c[1], c[2]);
-            pv.Ghost = SpawnProp(pv.Model, hit.Pos, ang, Cfg.Preview.Alpha, tint, solid: false,
+            pv.Ghost = SpawnProp(pv.Model, pos, ang, Cfg.Preview.Alpha, tint, solid: false,
                 name: "BZPREVIEW_" + player.Slot, glow: Cfg.Preview.Glow ? tint : null);
         }
         else
         {
-            pv.Ghost.Teleport(hit.Pos, ang, new Vector(0, 0, 0));
+            pv.Ghost.Teleport(pos, ang, new Vector(0, 0, 0));
         }
     }
 
@@ -139,20 +144,22 @@ public partial class BlockingZonesPlugin
 
         SetVar(player, "bz-p-cap", "pcap", T(player, "hud.prev.cap"));
         SetVar(player, "bz-p-name", "pname", pv.Name);
-        SetVar(player, "bz-p-ang", "pang", $"X {Fmt(pv.RotX)}° · Y {Fmt(pv.RotY)}° · Z {Fmt(pv.RotZ)}°");
+        SetVar(player, "bz-p-ang", "pang", pv.IsCourt ? $"{Fmt(pv.Distance)} · {Fmt(pv.RotY)}°"
+            : $"X {Fmt(pv.RotX)}° · Y {Fmt(pv.RotY)}° · Z {Fmt(pv.RotZ)}°");
 
         bool error = Server.CurrentTime < pv.ErrorUntil;
-        string state = error ? T(player, "hud.prev.missed")
+        string state = pv.IsCourt ? T(player, error || !pv.OnSurface ? "hud.maps.failed" : "hud.maps.free")
+            : error ? T(player, "hud.prev.missed")
             : pv.OnSurface ? T(player, "hud.prev.surface")
             : T(player, "hud.prev.nosurface");
         SetVar(player, "bz-p-state-t", "pstate", state);
         SetOnly(player, "bz-p-state", pv.OnSurface && !error ? "p-ok" : "p-bad", "p-");
 
         SetVar(player, "bz-pk1-t", "pk1", T(player, "hud.prev.place"));
-        SetVar(player, "bz-pk2-t", "pk2", "X +" + Fmt(Cfg.Preview.RotateStep) + "°");
-        SetVar(player, "bz-pk3-t", "pk3", "Y +" + Fmt(Cfg.Preview.RotateStep) + "°");
-        SetVar(player, "bz-pk4-t", "pk4", "Z +" + Fmt(Cfg.Preview.RotateStep) + "°");
-        SetVar(player, "bz-pk5-t", "pk5", T(player, "hud.prev.reset"));
+        SetVar(player, "bz-pk2-t", "pk2", pv.IsCourt ? T(player, "hud.maps.near") : "X +" + Fmt(Cfg.Preview.RotateStep) + "°");
+        SetVar(player, "bz-pk3-t", "pk3", pv.IsCourt ? T(player, "hud.maps.far") : "Y +" + Fmt(Cfg.Preview.RotateStep) + "°");
+        SetVar(player, "bz-pk4-t", "pk4", pv.IsCourt ? "↻ 90°" : "Z +" + Fmt(Cfg.Preview.RotateStep) + "°");
+        SetVar(player, "bz-pk5-t", "pk5", T(player, pv.IsCourt ? "hud.maps.reset" : "hud.prev.reset"));
         SetVar(player, "bz-pk0-t", "pk0", T(player, "hud.prev.cancel"));
 
         SetClass(player, RootMenu, Hidden, true);
@@ -175,6 +182,10 @@ public partial class BlockingZonesPlugin
                 FlashPreviewKey(player, 1);
                 ConfirmPreview(player, pv);
                 return;
+            case 2 when pv.IsCourt: pv.Distance = Math.Max(1280f, pv.Distance - 256f); break;
+            case 3 when pv.IsCourt: pv.Distance = Math.Min(8192f, pv.Distance + 256f); break;
+            case 4 when pv.IsCourt: pv.RotY = NormAngle(pv.RotY + 90f); break;
+            case 5 when pv.IsCourt: pv.RotY = 0; pv.Distance = CourtDistance; break;
             case 2: pv.RotX = NormAngle(pv.RotX + step); break;
             case 3: pv.RotY = NormAngle(pv.RotY + step); break;
             case 4: pv.RotZ = NormAngle(pv.RotZ + step); break;
@@ -208,19 +219,27 @@ public partial class BlockingZonesPlugin
             Model = pv.Model,
             Pos = new[] { pv.Pos.X, pv.Pos.Y, pv.Pos.Z },
             Ang = new[] { pv.Ang.X, pv.Ang.Y, pv.Ang.Z },
-            Alpha = Cfg.DefaultAlpha,
+            Alpha = pv.IsCourt ? 255 : Cfg.DefaultAlpha,
+            QuotaInfinite = pv.IsCourt,
             Quota = Cfg.Players
         };
         item.Normalize();
 
-        _items.Add(item);
-        _dirty = true;
         // Placed by the admin: shown at once (also in warmup / with enough players) so it can be checked.
         // From the next round on it follows the quota like every other item.
         bool spawned = SpawnItem(item);
+        if (pv.IsCourt && !spawned)
+        {
+            pv.ErrorUntil = Server.CurrentTime + 1.5f;
+            DrawPreview(player, pv);
+            return;
+        }
+        _items.Add(item);
+        _dirty = true;
+        if (FindCourt(item.Model) is { } court) PrintCourtCoordinates(player, item, _items.Count, court);
 
         string status = spawned
-            ? T(player, "msg.created", ("NAME", pv.Name), ("QUOTA", item.Quota), ("INDEX", _items.Count))
+            ? T(player, "msg.created", ("NAME", pv.Name), ("QUOTA", item.QuotaInfinite ? "∞" : item.Quota.ToString()), ("INDEX", _items.Count))
             : T(player, "msg.spawn_failed", ("NAME", pv.Name));
         int kind = spawned ? 1 : 2;
         if (Cfg.Preview.OpenSettingsAfterPlace)

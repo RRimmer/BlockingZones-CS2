@@ -13,3 +13,5 @@ pack.log
 release-staging/
 build-addon.log
 releases/
+__pycache__/
+*.pyc
